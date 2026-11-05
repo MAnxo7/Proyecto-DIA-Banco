@@ -2,8 +2,102 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:m="clr-namespace:;assembly=PROYECTO"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
         x:Class="PROYECTO.MainWindow"
-        Title="PROYECTO">
-    Welcome to Avalonia!
+        Width="1100" Height="650"
+        Title="Gestión de transferencias">
+    <Grid RowDefinitions="Auto,*,Auto"
+          ColumnDefinitions="2*,*"
+          RowSpacing="14"
+          ColumnSpacing="14"
+          Margin="16">
+
+        <!-- Barra de botones -->
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Content="+Nueva transferencia" Name="NuevaTransferenciaBtn" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="Cargar de XML" Name="CargarXMLBtn" />
+                <Button Content="Guardar en XML" Name="GuardarXMLBtn" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Listado -->
+        <Grid Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" ColumnDefinitions="50,90,*,*,100,100" Margin="12,0,12,6">
+                <TextBlock Grid.Column="0" Text="ID" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Text="Tipo" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="2" Text="CCC origen" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="3" Text="CCC destino" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="4" Text="Importe" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="5" Text="Fecha" FontWeight="SemiBold" />
+            </Grid>
+
+            <ListBox Grid.Row="1" Name="ListaTransferencias">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:Transferencia">
+                        <Grid ColumnDefinitions="50,90,*,*,100,100">
+                            <TextBlock Grid.Column="0" Text="{Binding Id_transferencia}" />
+                            <TextBlock Grid.Column="1" Text="Puntual" IsVisible="{Binding !EsPeriodica}" />
+                            <TextBlock Grid.Column="1" Text="Periódica" IsVisible="{Binding EsPeriodica}" />
+                            <TextBlock Grid.Column="2" Text="{Binding CCC_Origen}" />
+                            <TextBlock Grid.Column="3" Text="{Binding CCC_Destino}" />
+                            <TextBlock Grid.Column="4" Text="{Binding Importe, StringFormat='{}{0:F2} €'}" />
+                            <TextBlock Grid.Column="5" Text="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- Formulario de la transferencia -->
+        <ScrollViewer Grid.Row="1" Grid.Column="1">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Detalle de la transferencia" FontWeight="SemiBold" />
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Tipo" />
+                    <StackPanel Orientation="Horizontal" Spacing="16">
+                        <RadioButton Name="PuntualRadio" GroupName="Tipo" Content="Puntual" IsChecked="True" />
+                        <RadioButton Name="PeriodicaRadio" GroupName="Tipo" Content="Periódica" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="CCC origen" />
+                    <TextBox Name="CccOrigenTxt" />
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="CCC destino" />
+                    <TextBox Name="CccDestinoTxt" />
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Importe (€)" />
+                    <NumericUpDown Name="ImporteNum" Minimum="0" Increment="1" FormatString="F2" />
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Fecha" />
+                    <CalendarDatePicker Name="FechaPicker" HorizontalAlignment="Stretch" />
+                </StackPanel>
+
+                <Button Name="GuardarBtn" Content="Guardar transferencia"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0" Name="CancelarBtn" Content="Cancelar"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    <Button Grid.Column="1" Name="EliminarBtn" Content="Eliminar"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Estado -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                   Name="EstadoTxt" Text="Sin transferencias" />
+    </Grid>
 </Window>
