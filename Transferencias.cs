@@ -1,8 +1,8 @@
-using System.Security.AccessControl;
 using System.Xml.Linq;
 
 public class GestionTransferencias
 {   
+    public int CountTransferencias => transferencias_dict.Values.Count;
     private Dictionary<int,Transferencia> transferencias_dict;
     private int actualID;
 
@@ -19,16 +19,25 @@ public class GestionTransferencias
     }
 
 
-
     public Transferencia GetTransferencia(int id_transferencia)
     {
         Transferencia t = transferencias_dict[id_transferencia];
         return new Transferencia(t.Id_transferencia,t.CCC_Origen,t.CCC_Destino,t.Importe,t.Fecha,t.EsPeriodica);
     }
 
+    public List<Transferencia> GetAllTransferencias()
+    {
+        List<Transferencia> toRet = new();
+        foreach(Transferencia t in transferencias_dict.Values)
+        {
+            toRet.Add(new(t.Id_transferencia,t.CCC_Origen,t.CCC_Destino,t.Importe,t.Fecha,t.EsPeriodica));
+        }
+        return toRet;
+    }
+
     public void CrearTransferencia(string CCC_Origen, 
                                 string CCC_Destino, 
-                                float importe, 
+                                decimal importe, 
                                 DateTime fecha,
                                 bool tipo_periodica = false
     ){
@@ -47,7 +56,7 @@ public class GestionTransferencias
     public void ModificarTransferencia(int id, 
                                     string? CCC_Origen = null, 
                                     string? CCC_Destino = null, 
-                                    float? Importe = null, 
+                                    decimal? Importe = null, 
                                     DateTime? Fecha = null,
                                     bool? tipo_periodica = null)
     {
@@ -56,7 +65,7 @@ public class GestionTransferencias
 
     public void GuardarEnXML(string ruta_fichero)
     {
-        XElement root = new XElement("gestor_transferencas");
+        XElement root = new XElement("gestor_transferencias");
         XElement transferencias = new XElement("transferencias");
         foreach(Transferencia T in transferencias_dict.Values)
         {
@@ -66,7 +75,7 @@ public class GestionTransferencias
             transferencia.Add(new XAttribute("CCC_Destino",T.CCC_Destino));
             transferencia.Add(new XAttribute("Importe",T.Importe));
             transferencia.Add(new XAttribute("Fecha",T.Fecha));
-            transferencia.Add(new XAttribute("EsPeriodca",T.EsPeriodica));
+            transferencia.Add(new XAttribute("EsPeriodica",T.EsPeriodica));
             transferencias.Add(transferencia);
         }
         root.Add(new XElement("actualID",actualID));
@@ -88,9 +97,9 @@ public class GestionTransferencias
             int id = (int)transferencia.Attribute("ID")!;
             string CCCOrigen = (string)transferencia.Attribute("CCC_Origen")!;
             string CCCDestino = (string)transferencia.Attribute("CCC_Destino")!;
-            float importe = (float)transferencia.Attribute("Importe")!;
+            decimal importe = (decimal)transferencia.Attribute("Importe")!;
             DateTime fecha = (DateTime)transferencia.Attribute("Fecha")!;
-            bool esPeriodica = (bool)transferencia.Attribute("EsPeriodca")!;
+            bool esPeriodica = (bool)transferencia.Attribute("EsPeriodica")!;
 
             toRet.transferencias_dict.Add(id,new Transferencia(id,CCCOrigen,CCCDestino,importe,fecha,esPeriodica));
         }
@@ -116,7 +125,7 @@ public class Transferencia {
     
     public string CCC_Destino{get; private set;}
     
-    public float Importe{get; private set;}
+    public decimal Importe{get; private set;}
     
     public DateTime Fecha{get; private set;}
 
@@ -124,7 +133,7 @@ public class Transferencia {
     public Transferencia(int id_transferencia, 
                         string CCC_Origen, 
                         string CCC_Destino, 
-                        float importe, 
+                        decimal importe, 
                         DateTime fecha,
                         bool tipo_periodica = false
     ){
@@ -138,7 +147,7 @@ public class Transferencia {
 
     public void Modificar(string? CCC_Origen = null, 
                         string? CCC_Destino = null, 
-                        float? Importe = null, 
+                        decimal? Importe = null, 
                         DateTime? Fecha = null,
                         bool? tipo_periodica = null
     )
@@ -153,7 +162,7 @@ public class Transferencia {
         }
         if (Importe != null)
         {
-            this.Importe = (float)Importe;
+            this.Importe = (decimal)Importe;
         }
         if (Fecha != null)
         {
