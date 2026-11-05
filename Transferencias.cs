@@ -12,6 +12,12 @@ public class GestionTransferencias
         actualID = 0;
     }
 
+    private GestionTransferencias(int actual_id)
+    {
+        transferencias_dict = new Dictionary<int,Transferencia>();
+        actualID = actual_id;
+    }
+
 
 
     public Transferencia GetTransferencia(int id_transferencia)
@@ -32,7 +38,10 @@ public class GestionTransferencias
     }
 
     public void EliminarTransferencia(int id){
-        transferencias_dict.Remove(id);
+        if (!transferencias_dict.Remove(id))
+        {
+            throw new KeyNotFoundException();
+        }
     }
 
     public void ModificarTransferencia(int id, 
@@ -53,10 +62,10 @@ public class GestionTransferencias
         {
             XElement transferencia = new("Transferencia");
             transferencia.Add(new XAttribute("ID",T.Id_transferencia));
-            transferencia.Add(new XAttribute("CCC_Origen",T.Id_transferencia));
-            transferencia.Add(new XAttribute("CCC_Destino",T.Id_transferencia));
-            transferencia.Add(new XAttribute("Importe",T.Id_transferencia));
-            transferencia.Add(new XAttribute("Fecha",T.Id_transferencia));
+            transferencia.Add(new XAttribute("CCC_Origen",T.CCC_Origen));
+            transferencia.Add(new XAttribute("CCC_Destino",T.CCC_Destino));
+            transferencia.Add(new XAttribute("Importe",T.Importe));
+            transferencia.Add(new XAttribute("Fecha",T.Fecha));
             transferencia.Add(new XAttribute("EsPeriodca",T.EsPeriodica));
             transferencias.Add(transferencia);
         }
@@ -64,6 +73,29 @@ public class GestionTransferencias
         root.Add(transferencias);
 
         root.Save(ruta_fichero);
+    }
+
+    public static GestionTransferencias CargarDeXML(string ruta_fichero)
+    {
+        XElement root = XElement.Load(ruta_fichero);
+        XElement transferencias = root.Element("transferencias")!;
+        XElement actualID = root.Element("actualID")!;
+
+        GestionTransferencias toRet = new(int.Parse(actualID.Value));
+
+        foreach(XElement transferencia in transferencias.Descendants())
+        {
+            int id = (int)transferencia.Attribute("ID")!;
+            string CCCOrigen = (string)transferencia.Attribute("CCC_Origen")!;
+            string CCCDestino = (string)transferencia.Attribute("CCC_Destino")!;
+            float importe = (float)transferencia.Attribute("Importe")!;
+            DateTime fecha = (DateTime)transferencia.Attribute("Fecha")!;
+            bool esPeriodica = (bool)transferencia.Attribute("EsPeriodca")!;
+
+            toRet.transferencias_dict.Add(id,new Transferencia(id,CCCOrigen,CCCDestino,importe,fecha,esPeriodica));
+        }
+
+        return toRet;
     }
 
 }
