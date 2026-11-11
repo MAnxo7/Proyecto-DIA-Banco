@@ -1,0 +1,224 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BancoUI.MainWindow"
+        Title="Banco - Gestión de cuentas"
+        Width="1200" Height="800"
+        MinWidth="1000" MinHeight="650">
+
+    <DockPanel Margin="15">
+
+        <!-- TÍTULO -->
+        <Label DockPanel.Dock="Top"
+               Content="Gestión de cuentas bancarias"
+               FontSize="24"
+               FontWeight="Bold"
+               Margin="0,0,0,15"/>
+
+        <!-- MENSAJES -->
+        <Label DockPanel.Dock="Bottom"
+               Name="Estado"
+               Content="Aplicación preparada"
+               Margin="0,10,0,0"/>
+
+        <!-- PANEL IZQUIERDO -->
+        <StackPanel DockPanel.Dock="Left"
+                    Width="480"
+                    Spacing="10"
+                    Margin="0,0,20,0">
+
+            <Label Content="Cuentas existentes"
+                   FontSize="18"
+                   FontWeight="Bold"/>
+
+            <TextBox Name="BuscarCuenta"
+                     PlaceholderText="Buscar por CCC..."/>
+
+            <!-- TABLA DE CUENTAS -->
+            <DataGrid Name="TablaCuentas"
+                      Height="350"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      x:CompileBindings="False">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Header="CCC"
+                        Binding="{Binding CCC}"
+                        Width="2*"/>
+
+                    <DataGridTextColumn
+                        Header="Tipo"
+                        Binding="{Binding Tipo}"
+                        Width="*"/>
+
+                    <DataGridTextColumn
+                        Header="Saldo"
+                        Binding="{Binding Saldo}"
+                        Width="*"/>
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+            <Button Name="BtEliminar"
+                    Content="Eliminar cuenta seleccionada"/>
+
+            <Label Content="Archivo XML"
+                   FontWeight="Bold"/>
+
+            <TextBox Name="RutaXml"
+                     Text="cuentas.xml"/>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="10">
+
+                <Button Name="BtGuardar"
+                        Content="Guardar XML"
+                        Width="150"/>
+
+                <Button Name="BtCargar"
+                        Content="Cargar XML"
+                        Width="150"/>
+
+            </StackPanel>
+        </StackPanel>
+
+        <!-- PANEL DERECHO -->
+        <ScrollViewer>
+            <StackPanel Spacing="10"
+                        Margin="0,0,10,0">
+
+                <!-- CREAR CUENTA -->
+                <Label Content="Crear nueva cuenta"
+                       FontSize="18"
+                       FontWeight="Bold"/>
+
+                <Label Content="CCC (20 dígitos)"/>
+                <TextBox Name="CccNuevo"/>
+
+                <Label Content="Titulares (DNI separados por comas)"/>
+                <TextBox Name="TitularesNuevos"
+                         PlaceholderText="12345678A, 87654321B"/>
+
+                <Label Content="Tipo de cuenta"/>
+
+                <ComboBox Name="TipoNuevo"
+                          SelectedIndex="0"
+                          HorizontalAlignment="Stretch">
+
+                    <ComboBoxItem Content="Corriente"/>
+                    <ComboBoxItem Content="Ahorro"/>
+                    <ComboBoxItem Content="Vivienda"/>
+
+                </ComboBox>
+
+                <Label Content="Interés mensual (%)"/>
+                <TextBox Name="InteresNuevo" Text="0"/>
+
+                <Button Name="BtCrear"
+                        Content="Crear cuenta"/>
+
+                <!-- CONSULTAR Y MODIFICAR -->
+                <Label Content="Información de la cuenta"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,15,0,0"/>
+
+                <Label Name="DetalleCuenta"
+                       Content="Selecciona una cuenta de la tabla"/>
+
+                <Label Content="Modificar titulares"
+                       FontWeight="Bold"/>
+
+                <TextBox Name="TitularEditar"
+                         PlaceholderText="DNI del titular"/>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+
+                    <Button Name="BtAgregarTitular"
+                            Content="Añadir titular"
+                            Width="150"/>
+
+                    <Button Name="BtEliminarTitular"
+                            Content="Eliminar titular"
+                            Width="150"/>
+
+                </StackPanel>
+
+                <Label Content="Modificar interés mensual (%)"
+                       FontWeight="Bold"/>
+
+                <TextBox Name="InteresEditar"
+                         PlaceholderText="Nuevo porcentaje"/>
+
+                <Button Name="BtModificarInteres"
+                        Content="Modificar interés"/>
+
+                <!-- OPERACIONES -->
+                <Label Content="Operaciones bancarias"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,15,0,0"/>
+
+                <Label Content="Importe (€)"/>
+
+                <TextBox Name="ImporteOperacion"
+                         PlaceholderText="Introduce un importe"/>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+
+                    <Button Name="BtDepositar"
+                            Content="Depositar"
+                            Width="150"/>
+
+                    <Button Name="BtRetirar"
+                            Content="Retirar"
+                            Width="150"/>
+
+                </StackPanel>
+
+                <Button Name="BtAplicarIntereses"
+                        Content="Aplicar interés mensual"/>
+
+                <!-- MOVIMIENTOS -->
+                <Label Content="Historial de movimientos"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,15,0,0"/>
+
+                <DataGrid Name="TablaMovimientos"
+                          Height="200"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          GridLinesVisibility="All"
+                          x:CompileBindings="False">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn
+                            Header="Tipo"
+                            Binding="{Binding Tipo}"
+                            Width="*"/>
+
+                        <DataGridTextColumn
+                            Header="Importe"
+                            Binding="{Binding Importe}"
+                            Width="*"/>
+
+                        <DataGridTextColumn
+                            Header="Fecha"
+                            Binding="{Binding Fecha}"
+                            Width="2*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </DockPanel>
+</Window>
