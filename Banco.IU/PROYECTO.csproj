@@ -14,4 +14,8 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Banco.Core\Banco.Core.csproj" />
+  </ItemGroup>
+
 </Project>

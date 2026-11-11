@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Banco.IU/">
+    <Project Path="Banco.IU/PROYECTO.csproj" />
+  </Folder>
+  <Project Path="Banco.Core/Banco.Core.csproj" />
+</Solution>
