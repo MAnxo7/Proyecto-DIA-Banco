@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:m="using:PROYECTO"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
+        x:Class="PROYECTO.ClientesWindow"
+        Width="1100" Height="650"
+        Title="Gestión de clientes">
+    <Grid RowDefinitions="Auto,*,Auto"
+          ColumnDefinitions="2*,*"
+          RowSpacing="14"
+          ColumnSpacing="14"
+          Margin="16">
+
+        <!-- Barra de botones -->
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto">
+            <Button Grid.Column="0" Content="+Nuevo cliente" Name="NuevoClienteBtn" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="Cargar de XML" Name="CargarXMLBtn" />
+                <Button Content="Guardar en XML" Name="GuardarXMLBtn" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Listado -->
+        <Grid Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,Auto,*" RowSpacing="6">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Buscar:" VerticalAlignment="Center" />
+                <TextBox Name="BuscarTxt" Width="300" />
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="100,*,110,*" Margin="12,0,12,0">
+                <TextBlock Grid.Column="0" Text="DNI" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Text="Nombre" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="2" Text="Teléfono" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="3" Text="Email" FontWeight="SemiBold" />
+            </Grid>
+
+            <ListBox Grid.Row="2" Name="ListaClientes">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:Cliente">
+                        <Grid ColumnDefinitions="100,*,110,*">
+                            <TextBlock Grid.Column="0" Text="{Binding Dni}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Nombre}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="2" Text="{Binding Telefono}" />
+                            <TextBlock Grid.Column="3" Text="{Binding Email}" TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <!-- Formulario -->
+        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+            <TextBlock Name="ModoTxt" Text="Nuevo cliente" FontSize="18" FontWeight="Bold" />
+
+            <TextBlock Text="DNI / NIE" />
+            <TextBox Name="DniTxt" MaxLength="9" />
+
+            <TextBlock Text="Nombre" />
+            <TextBox Name="NombreTxt" />
+
+            <TextBlock Text="Teléfono" />
+            <TextBox Name="TelefonoTxt" />
+
+            <TextBlock Text="Email" />
+            <TextBox Name="EmailTxt" />
+
+            <TextBlock Text="Dirección postal" />
+            <TextBox Name="DireccionTxt" AcceptsReturn="True" TextWrapping="Wrap" Height="60" />
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                <Button Content="Guardar" Name="GuardarBtn" Classes="accent" />
+                <Button Content="Cancelar" Name="CancelarBtn" />
+                <Button Content="Eliminar" Name="EliminarBtn" IsEnabled="False" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Barra de estado -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Name="EstadoTxt" TextWrapping="Wrap" />
+    </Grid>
+</Window>
