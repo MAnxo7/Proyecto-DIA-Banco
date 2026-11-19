@@ -704,8 +704,5 @@ public class MenuPrestamos
 
 public static class PruebaPrestamos
 {
-    public static void Main()
-    {
-        MenuPrestamos.Ejecuta();
-    }
+    
 }
