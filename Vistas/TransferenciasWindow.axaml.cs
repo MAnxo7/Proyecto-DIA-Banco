@@ -4,7 +4,7 @@ using Avalonia.Media;
 
 namespace PROYECTO;
 
-public partial class MainWindow : Window
+public partial class TransferenciasWindow : Window
 {
     private const string RutaXml = "transferencias.xml";
 
@@ -13,7 +13,7 @@ public partial class MainWindow : Window
     // Fila elegida en la lista, o null si no hay ninguna
     private Transferencia? SeleccionadaEnLista => ListaTransferencias.SelectedItem as Transferencia;
 
-    public MainWindow()
+    public TransferenciasWindow()
     {
         InitializeComponent();
 

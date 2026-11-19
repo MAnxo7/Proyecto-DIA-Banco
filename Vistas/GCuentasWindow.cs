@@ -6,13 +6,13 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using GestionCuentas;
 
-namespace BancoUI;
+namespace PROYECTO;
 
-public partial class MainWindow : Window
+public partial class GCuentasWindow : Window
 {
     private GestorCuenta gestor;
-    private DataGrid tablaCuentas;
-    private DataGrid tablaMovimientos;
+    private ListBox tablaCuentas;
+    private ListBox tablaMovimientos;
 
     private TextBox buscarCuenta;
     private TextBox rutaXml;
@@ -28,15 +28,15 @@ public partial class MainWindow : Window
     private Label estado;
     private Label detalleCuenta;
 
-    public MainWindow()
+    public GCuentasWindow()
     {
         AvaloniaXamlLoader.Load(this);
 
         gestor = new GestorCuenta();
 
         //Obtener controles del AXAML
-        tablaCuentas = this.FindControl<DataGrid>("TablaCuentas")!;
-        tablaMovimientos = this.FindControl<DataGrid>("TablaMovimientos")!;
+        tablaCuentas = this.FindControl<ListBox>("TablaCuentas")!;
+        tablaMovimientos = this.FindControl<ListBox>("TablaMovimientos")!;
 
         buscarCuenta = this.FindControl<TextBox>("BuscarCuenta")!;
         rutaXml = this.FindControl<TextBox>("RutaXml")!;

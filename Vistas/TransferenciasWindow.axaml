@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:m="clr-namespace:;assembly=PROYECTO"
         mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
-        x:Class="PROYECTO.MainWindow"
+        x:Class="PROYECTO.TransferenciasWindow"
         Width="1100" Height="650"
         Title="Gestión de transferencias">
     <Grid RowDefinitions="Auto,*,Auto"

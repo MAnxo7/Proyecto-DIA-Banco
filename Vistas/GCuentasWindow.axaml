@@ -1,7 +1,7 @@
-
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="BancoUI.MainWindow"
+        x:Class="PROYECTO.GCuentasWindow"
+        x:CompileBindings="False"
         Title="Banco - Gestión de cuentas"
         Width="1200" Height="800"
         MinWidth="1000" MinHeight="650">
@@ -34,32 +34,31 @@
             <TextBox Name="BuscarCuenta"
                      PlaceholderText="Buscar por CCC..."/>
 
-            <!-- TABLA DE CUENTAS -->
-            <DataGrid Name="TablaCuentas"
-                      Height="350"
-                      AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      GridLinesVisibility="All"
-                      x:CompileBindings="False">
+            <!-- TABLA DE CUENTAS (ListBox con cabecera) -->
+            <Border BorderBrush="Gray" BorderThickness="1">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top"
+                          ColumnDefinitions="2*,*,*"
+                          Background="#22808080">
+                        <TextBlock Grid.Column="0" Text="CCC" FontWeight="Bold" Margin="8,5"/>
+                        <TextBlock Grid.Column="1" Text="Tipo" FontWeight="Bold" Margin="8,5"/>
+                        <TextBlock Grid.Column="2" Text="Saldo" FontWeight="Bold" Margin="8,5"/>
+                    </Grid>
 
-                <DataGrid.Columns>
-                    <DataGridTextColumn
-                        Header="CCC"
-                        Binding="{Binding CCC}"
-                        Width="2*"/>
-
-                    <DataGridTextColumn
-                        Header="Tipo"
-                        Binding="{Binding Tipo}"
-                        Width="*"/>
-
-                    <DataGridTextColumn
-                        Header="Saldo"
-                        Binding="{Binding Saldo}"
-                        Width="*"/>
-                </DataGrid.Columns>
-
-            </DataGrid>
+                    <ListBox Name="TablaCuentas"
+                             Height="320">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="2*,*,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding CCC}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Tipo}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Saldo}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
 
             <Button Name="BtEliminar"
                     Content="Eliminar cuenta seleccionada"/>
@@ -183,39 +182,36 @@
                 <Button Name="BtAplicarIntereses"
                         Content="Aplicar interés mensual"/>
 
-                <!-- MOVIMIENTOS -->
+                <!-- MOVIMIENTOS (ListBox con cabecera) -->
                 <Label Content="Historial de movimientos"
                        FontSize="18"
                        FontWeight="Bold"
                        Margin="0,15,0,0"/>
 
-                <DataGrid Name="TablaMovimientos"
-                          Height="200"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          GridLinesVisibility="All"
-                          x:CompileBindings="False">
+                <Border BorderBrush="Gray" BorderThickness="1">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top"
+                              ColumnDefinitions="*,*,2*"
+                              Background="#22808080">
+                            <TextBlock Grid.Column="0" Text="Tipo" FontWeight="Bold" Margin="8,5"/>
+                            <TextBlock Grid.Column="1" Text="Importe" FontWeight="Bold" Margin="8,5"/>
+                            <TextBlock Grid.Column="2" Text="Fecha" FontWeight="Bold" Margin="8,5"/>
+                        </Grid>
 
-                    <DataGrid.Columns>
-
-                        <DataGridTextColumn
-                            Header="Tipo"
-                            Binding="{Binding Tipo}"
-                            Width="*"/>
-
-                        <DataGridTextColumn
-                            Header="Importe"
-                            Binding="{Binding Importe}"
-                            Width="*"/>
-
-                        <DataGridTextColumn
-                            Header="Fecha"
-                            Binding="{Binding Fecha}"
-                            Width="2*"/>
-
-                    </DataGrid.Columns>
-
-                </DataGrid>
+                        <ListBox Name="TablaMovimientos"
+                                 Height="180">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,*,2*">
+                                        <TextBlock Grid.Column="0" Text="{Binding Tipo}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Importe}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Fecha}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
 
             </StackPanel>
         </ScrollViewer>
