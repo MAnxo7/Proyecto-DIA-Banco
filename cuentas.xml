@@ -3,23 +3,43 @@
   <Cuenta>
     <CCC>12345678901234567890</CCC>
     <Tipo>Corriente</Tipo>
-    <Saldo>750</Saldo>
-    <FechaApertura>2026-11-11T17:49:53.0513599+01:00</FechaApertura>
+    <Saldo>99999999000</Saldo>
+    <FechaApertura>2026-11-12T12:50:05.4217459+01:00</FechaApertura>
     <InteresMensual>0</InteresMensual>
     <UltimoMesInteres />
     <Titulares>
-      <Titular>12345678A</Titular>
+      <Titular>12312312A</Titular>
+      <Titular>3467578F</Titular>
     </Titulares>
     <Movimientos>
       <Movimiento>
         <Tipo>Deposito</Tipo>
-        <Importe>1000</Importe>
-        <Fecha>2026-11-11T17:50:17</Fecha>
+        <Importe>100000000000</Importe>
+        <Fecha>2026-11-12T12:50:34</Fecha>
       </Movimiento>
       <Movimiento>
         <Tipo>Retirada</Tipo>
-        <Importe>250</Importe>
-        <Fecha>2026-11-11T17:50:36</Fecha>
+        <Importe>1000</Importe>
+        <Fecha>2026-11-12T12:50:56</Fecha>
+      </Movimiento>
+    </Movimientos>
+  </Cuenta>
+  <Cuenta>
+    <CCC>12345678901234567891</CCC>
+    <Tipo>Vivienda</Tipo>
+    <Saldo>10000</Saldo>
+    <FechaApertura>2026-11-12T13:12:52.5288704+01:00</FechaApertura>
+    <InteresMensual>2</InteresMensual>
+    <UltimoMesInteres />
+    <Titulares>
+      <Titular>1236123A</Titular>
+      <Titular>1236123B</Titular>
+    </Titulares>
+    <Movimientos>
+      <Movimiento>
+        <Tipo>Deposito</Tipo>
+        <Importe>10000</Importe>
+        <Fecha>2026-11-12T13:13:41</Fecha>
       </Movimiento>
     </Movimientos>
   </Cuenta>
