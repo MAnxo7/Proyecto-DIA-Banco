@@ -10,6 +10,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -82,6 +83,7 @@ public abstract class Prestamo
     /// Cambia los datos que se pueden modificar (el id y el tipo no).
     /// Primero lo valida todo: si algo está mal, lanza ArgumentException y no cambia nada.
     /// </summary>
+    [MemberNotNull(nameof(Ccc))]
     public void Modifica(string ccc, decimal importePedido, int numCuotas, DateTime fecha)
     {
         if (!EsCccValido(ccc))
@@ -207,7 +209,7 @@ public class GestionPrestamos
     /// de cuentas, así que si no se pasa nada se acepta cualquier CCC de 20 dígitos.
     /// Al unir el proyecto bastará con pasar algo como: ccc => gestionCuentas.Existe(ccc)
     /// </param>
-    public GestionPrestamos(Func<string, bool> existeCuenta = null)
+    public GestionPrestamos(Func<string, bool>? existeCuenta = null)
     {
         this.existeCuenta = existeCuenta ?? (ccc => true);
     }
@@ -248,7 +250,7 @@ public class GestionPrestamos
     // ---------- Consultas ----------
 
     /// <summary>El préstamo con ese id, o null si no existe.</summary>
-    public Prestamo BuscaPorId(int id)
+    public Prestamo? BuscaPorId(int id)
     {
         return prestamos.FirstOrDefault(p => p.Id == id);
     }
@@ -297,12 +299,12 @@ public class GestionPrestamos
         List<Prestamo> leidos =
             (from el in raiz.Elements("prestamo")
              select Prestamo.Crea(
-                 Enum.Parse<TipoPrestamo>((string) el.Attribute("tipo")),
-                 (int) el.Attribute("id"),
-                 (string) el.Element("ccc"),
-                 (decimal) el.Element("importePedido"),
-                 (int) el.Element("numCuotas"),
-                 DateTime.ParseExact((string) el.Element("fecha"), FormatoFechaXml,
+                 Enum.Parse<TipoPrestamo>((string) el.Attribute("tipo")!),
+                 (int) el.Attribute("id")!,
+                 (string) el.Element("ccc")!,
+                 (decimal) el.Element("importePedido")!,
+                 (int) el.Element("numCuotas")!,
+                 DateTime.ParseExact((string) el.Element("fecha")!, FormatoFechaXml,
                                      CultureInfo.InvariantCulture)))
             .ToList();
 
@@ -465,7 +467,7 @@ public class MenuPrestamos
     {
         Console.WriteLine("-- Baja de préstamo --");
 
-        Prestamo prestamo = PidePrestamo();
+        Prestamo? prestamo = PidePrestamo();
         if (prestamo == null)
         {
             return;
@@ -483,7 +485,7 @@ public class MenuPrestamos
     {
         Console.WriteLine("-- Modificar préstamo --");
 
-        Prestamo prestamo = PidePrestamo();
+        Prestamo? prestamo = PidePrestamo();
         if (prestamo == null)
         {
             return;
@@ -510,7 +512,7 @@ public class MenuPrestamos
 
     private void ConsultaPorId()
     {
-        Prestamo prestamo = PidePrestamo();
+        Prestamo? prestamo = PidePrestamo();
         if (prestamo != null)
         {
             Console.WriteLine(prestamo);
@@ -540,10 +542,10 @@ public class MenuPrestamos
     }
 
     /// <summary>Pide un id y devuelve el préstamo, o null (avisando) si no existe.</summary>
-    private Prestamo PidePrestamo()
+    private Prestamo? PidePrestamo()
     {
         int id = LeeEntero("Id del préstamo: ");
-        Prestamo prestamo = gestion.BuscaPorId(id);
+        Prestamo? prestamo = gestion.BuscaPorId(id);
 
         if (prestamo == null)
         {
@@ -558,7 +560,7 @@ public class MenuPrestamos
     private static string LeeTexto(string mensaje)
     {
         Console.Write(mensaje);
-        string linea = Console.ReadLine();
+        string? linea = Console.ReadLine();
 
         if (linea == null)
         {
@@ -626,7 +628,7 @@ public class MenuPrestamos
         }
     }
 
-    private static string LeeCcc(string mensaje, string porDefecto = null)
+    private static string LeeCcc(string mensaje, string? porDefecto = null)
     {
         while (true)
         {
