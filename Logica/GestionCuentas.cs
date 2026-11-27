@@ -4,13 +4,13 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace GestionCuentas;
+namespace Logica;
 
-public class GestorCuenta
+public class GestionCuentas
 {
     private Dictionary<string, Cuenta> cuentas;
 
-    public GestorCuenta()
+    public GestionCuentas()
     {
         cuentas = new Dictionary<string, Cuenta>();
     }
@@ -115,7 +115,7 @@ public class GestorCuenta
 
 public class PersistenciaCuentasXml
 {
-    public static void Guardar(GestorCuenta gestor, string ruta)
+    public static void Guardar(GestionCuentas gestor, string ruta)
     {
         XElement raiz = new XElement("Cuentas");
 
@@ -148,7 +148,7 @@ public class PersistenciaCuentasXml
         raiz.Save(ruta);
     }
 
-    public static GestorCuenta Cargar(string ruta)
+    public static GestionCuentas Cargar(string ruta)
     {
         XElement raiz = XElement.Load(ruta);
 
@@ -157,7 +157,7 @@ public class PersistenciaCuentasXml
             throw new FormatException("El archivo XML no es válido");
         }
 
-        GestorCuenta gestor = new GestorCuenta();
+        GestionCuentas gestor = new GestionCuentas();
 
         foreach (XElement nodoCuenta in raiz.Elements("Cuenta"))
         {

@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace PROYECTO;
+namespace logica;
 
 /// <summary>
 /// Cliente del banco. El DNI es la clave y no se puede modificar una vez creado.
