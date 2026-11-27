@@ -9,12 +9,17 @@ public class Banco
     public GestionCuentas gestionCuentas{get;}
     public GestionPrestamos gestionPrestamos{get;}
     public GestionTransferencias  gestionTransferencias{get;}
+
+    private Func<string, bool> existeCuenta;
+
     private Banco()
     {
         gestionBancaria = new();
         gestionCuentas = new();
         gestionPrestamos = new();
-        gestionTransferencias = new();
+
+        existeCuenta = (ccc) => gestionCuentas.ObtenerCuenta(ccc) is not null;
+        gestionTransferencias = new(existeCuenta);
     }
 
     public Banco getInstancia()

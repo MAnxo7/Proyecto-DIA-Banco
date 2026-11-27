@@ -37,11 +37,12 @@ public class GestionCuentas
         cuentas.Remove(ccc);
     }
 
-    public Cuenta ObtenerCuenta(string ccc)
+    public Cuenta? ObtenerCuenta(string ccc)
     {
         if (!cuentas.ContainsKey(ccc))
         {
-            throw new InvalidOperationException("La cuenta no existe");
+            //throw new InvalidOperationException("La cuenta no existe");
+            return null;
         }
 
         return cuentas[ccc];

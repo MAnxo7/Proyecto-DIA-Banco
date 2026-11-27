@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<gestor_transferencias>
+  <actualID>1</actualID>
+  <transferencias>
+    <Transferencia ID="1" CCC_Origen="adfdsdedfsds" CCC_Destino="dasasadssad" Importe="1" Fecha="2026-11-05T00:00:00" EsPeriodica="false" />
+  </transferencias>
+</gestor_transferencias>

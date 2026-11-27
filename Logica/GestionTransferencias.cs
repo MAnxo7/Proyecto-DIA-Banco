@@ -1,18 +1,24 @@
 using System.Xml.Linq;
 
+namespace Logica;
 public class GestionTransferencias
 {   
     public int CountTransferencias => transferencias_dict.Values.Count;
     private Dictionary<int,Transferencia> transferencias_dict;
     private int actualID;
+    
+    private readonly Func<string, bool> existeCuenta;
 
-    public GestionTransferencias()
+    public GestionTransferencias(Func<string, bool> existeCuenta)
     {
+        this.existeCuenta = existeCuenta;
         transferencias_dict = new Dictionary<int,Transferencia>();
         actualID = 0;
     }
 
-    private GestionTransferencias(int actual_id)
+    // XML DEBE SER DELEGADO A BANCO Y ELIMINADO DE ESTA CLASE
+    // YA QUE, no podemos crear existeCuenta se tiene que pasar si o si desde Banco y no creo que se pueda XMLizar. (Por eso la advertencia)
+    private GestionTransferencias(int actual_id) 
     {
         transferencias_dict = new Dictionary<int,Transferencia>();
         actualID = actual_id;
@@ -41,6 +47,18 @@ public class GestionTransferencias
                                 DateTime fecha,
                                 bool tipo_periodica = false
     ){
+        if (!existeCuenta(CCC_Origen))
+        {
+            throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
+        }
+        if (!existeCuenta(CCC_Destino))
+        {
+            throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
+        }
+        if (importe > 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(importe),"Importe negativo insertado para una transferencia");
+        }
         actualID++;
         Transferencia transferencia_actual = new(actualID,CCC_Origen,CCC_Destino,importe,fecha,tipo_periodica);
         transferencias_dict.Add(actualID,transferencia_actual);
@@ -60,6 +78,18 @@ public class GestionTransferencias
                                     DateTime? Fecha = null,
                                     bool? tipo_periodica = null)
     {
+        if (CCC_Origen is not null && existeCuenta(CCC_Origen))
+        {
+            throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
+        }
+        if (CCC_Destino is not null && !existeCuenta(CCC_Destino))
+        {
+            throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
+        }
+        if (Importe is not null && Importe > 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(Importe),"Importe negativo insertado para una transferencia");
+        }
         transferencias_dict[id].Modificar(CCC_Origen,CCC_Destino,Importe,Fecha,tipo_periodica);
     }
 
