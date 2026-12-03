@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Media;
+using Logica;
 
 namespace PROYECTO;
 
@@ -7,14 +8,18 @@ public partial class ClientesWindow : Window
 {
     private const string RutaXml = "clientes.xml";
 
-    private GestionClientes gestor = new();
+    private readonly GestionClientes gestor;
 
     // Cliente que se está editando, o null si es un alta
     private Cliente? editando;
     private bool confirmarBorrado;
 
-    public ClientesWindow()
+    public ClientesWindow() : this(new GestionClientes()) { }
+
+    // Para usar el gestor compartido de Banco
+    public ClientesWindow(GestionClientes gestor)
     {
+        this.gestor = gestor;
         InitializeComponent();
 
         NuevoClienteBtn.Click += (_, _) => QuitarSeleccion();
@@ -108,7 +113,17 @@ public partial class ClientesWindow : Window
         }
 
         string dni = editando.Dni;
-        gestor.Baja(dni);
+        try
+        {
+            gestor.Baja(dni);
+        }
+        catch (InvalidOperationException ex)
+        {
+            ResetBorrado();
+            Estado(ex.Message, error: true);
+            return;
+        }
+
         QuitarSeleccion();
         RefrescarLista();
         Estado($"Cliente {dni} eliminado.");

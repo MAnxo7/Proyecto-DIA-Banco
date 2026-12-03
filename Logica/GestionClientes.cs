@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace logica;
+namespace Logica;
 
 /// <summary>
 /// Cliente del banco. El DNI es la clave y no se puede modificar una vez creado.
@@ -121,6 +121,14 @@ public class GestionClientes
 {
     public const string ArchivoPorDefecto = "clientes.xml";
 
+    // Dice si un DNI es titular de alguna cuenta (lo pasa Banco)
+    private readonly Func<string, bool> tieneCuentas;
+
+    public GestionClientes(Func<string, bool>? tieneCuentas = null)
+    {
+        this.tieneCuentas = tieneCuentas ?? (_ => false);
+    }
+
     public ObservableCollection<Cliente> Clientes { get; } = new();
 
     public int Count => Clientes.Count;
@@ -138,10 +146,16 @@ public class GestionClientes
     // ---------------------------- Bajas ----------------------------
 
     /// <returns>true si se eliminó, false si no existía.</returns>
+    /// <exception cref="InvalidOperationException">Si el cliente es titular de alguna cuenta.</exception>
     public bool Baja(string dni)
     {
         var cliente = Buscar(dni);
-        return cliente != null && Clientes.Remove(cliente);
+        if (cliente == null) return false;
+
+        if (tieneCuentas(cliente.Dni))
+            throw new InvalidOperationException($"El cliente {cliente.Dni} es titular de alguna cuenta");
+
+        return Clientes.Remove(cliente);
     }
 
     // ------------------------ Modificaciones ------------------------
