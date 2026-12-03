@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using logica;
 using GestionBancaria;
 
 namespace Logica;
@@ -18,7 +17,7 @@ public class Banco
 
     private Banco()
     {
-        gestionBancaria = new();
+        gestionBancaria = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
 
         gestionCuentas = new(
             dni => gestionBancaria.Existe(dni),
