@@ -14,7 +14,7 @@ public class Banco
 
     private Banco()
     {
-        gestionBancaria = new();
+        gestionBancaria = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
         gestionCuentas = new();
         gestionPrestamos = new();
 
@@ -22,11 +22,11 @@ public class Banco
         gestionTransferencias = new(existeCuenta);
     }
 
-    public Banco getInstancia()
+    public static Banco getInstancia()
     {
         if (Instancia == null)
         {
-            return new();
+            Instancia = new();
         } 
 
         return Instancia;
