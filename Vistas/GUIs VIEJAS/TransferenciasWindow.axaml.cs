@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml.Converters;
 using Avalonia.Media;
+using Logica;
 
 namespace PROYECTO;
 
@@ -8,7 +9,7 @@ public partial class TransferenciasWindow : Window
 {
     private const string RutaXml = "transferencias.xml";
 
-    private GestionTransferencias gestor = new();
+    private GestionTransferencias gestor = new((ccc) => true);
 
     // Fila elegida en la lista, o null si no hay ninguna
     private Transferencia? SeleccionadaEnLista => ListaTransferencias.SelectedItem as Transferencia;

@@ -21,7 +21,7 @@ public class Banco
 
         gestionCuentas = new(
             dni => gestionBancaria.Existe(dni),
-            ccc => TieneProductosAsociados(ccc)
+            TieneProductosAsociados
         );
 
         existeCuenta = ccc => gestionCuentas.ExisteCuenta(ccc);
