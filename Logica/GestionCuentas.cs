@@ -10,9 +10,16 @@ public class GestionCuentas
 {
     private Dictionary<string, Cuenta> cuentas;
 
-    public GestionCuentas()
+    private readonly Func<string, bool> existeCliente;
+    private readonly Func<string, bool> tieneProductosAsociados;
+
+    public GestionCuentas(Func<string, bool> existeCliente,
+                          Func<string, bool> tieneProductosAsociados)
     {
         cuentas = new Dictionary<string, Cuenta>();
+
+        this.existeCliente = existeCliente;
+        this.tieneProductosAsociados = tieneProductosAsociados;
     }
     public void CrearCuenta(Cuenta cuenta)
     {
@@ -25,6 +32,16 @@ public class GestionCuentas
         {
             throw new InvalidOperationException("Ya existe una cuenta con ese CCC");
         }
+
+        foreach (string dni in cuenta.Titulares)
+        {
+            if (!existeCliente(dni))
+            {
+                throw new InvalidOperationException(
+                    "No existe ningún cliente con el DNI " + dni);
+            }
+        }
+
         cuentas.Add(cuenta.CCC, cuenta);
     }
 
@@ -34,18 +51,29 @@ public class GestionCuentas
         {
             throw new InvalidOperationException("La cuenta no existe.");
         }
+
+        if (tieneProductosAsociados(ccc))
+        {
+            throw new InvalidOperationException(
+                "La cuenta tiene préstamos o transferencias asociados");
+        }
+
         cuentas.Remove(ccc);
     }
 
-    public Cuenta? ObtenerCuenta(string ccc)
+    public Cuenta ObtenerCuenta(string ccc)
     {
         if (!cuentas.ContainsKey(ccc))
         {
-            //throw new InvalidOperationException("La cuenta no existe");
-            return null;
+            throw new InvalidOperationException("La cuenta no existe");
         }
 
         return cuentas[ccc];
+    }
+
+    public bool ExisteCuenta(string ccc)
+    {
+        return cuentas.ContainsKey(ccc);
     }
 
     public List<Cuenta> ObtenerTodas()
@@ -74,6 +102,20 @@ public class GestionCuentas
     public void AgregarTitular(string ccc, string dni)
     {
         Cuenta cuenta = ObtenerCuenta(ccc);
+
+        if (string.IsNullOrWhiteSpace(dni))
+        {
+            throw new ArgumentException("DNI no válido");
+        }
+
+        dni = dni.Trim().ToUpperInvariant();
+
+        if (!existeCliente(dni))
+        {
+            throw new InvalidOperationException(
+                "No existe ningún cliente con el DNI " + dni);
+        }
+
         cuenta.AgregarTitular(dni);
     }
 
@@ -100,17 +142,54 @@ public class GestionCuentas
         return ObtenerCuenta(ccc).Saldo;
     }
 
+    public decimal AplicarIntereses(string ccc)
+    {
+        Cuenta cuenta = ObtenerCuenta(ccc);
+
+        return cuenta.AplicarInteresMensual();
+    }
+
     public List<MovimientoCuenta> ObtenerMovimientos(string ccc)
     {
         Cuenta cuenta = ObtenerCuenta(ccc);
         return cuenta.Movimientos.ToList();
     }
 
-    public decimal AplicarIntereses(string ccc)
+    internal void RestaurarCuentas(List<Cuenta> cuentasGuardadas)
     {
-        Cuenta cuenta = ObtenerCuenta(ccc);
+        Dictionary<string, Cuenta> recuperadas =
+            new Dictionary<string, Cuenta>();
 
-        return cuenta.AplicarInteresMensual();
+        foreach (Cuenta cuenta in cuentasGuardadas)
+        {
+            if (recuperadas.ContainsKey(cuenta.CCC))
+            {
+                throw new FormatException("CCC duplicado en el XML");
+            }
+
+            foreach (string dni in cuenta.Titulares)
+            {
+                if (!existeCliente(dni))
+                {
+                    throw new InvalidOperationException(
+                        "No existe ningún cliente con el DNI " + dni);
+                }
+            }
+
+            recuperadas.Add(cuenta.CCC, cuenta);
+        }
+
+        foreach (string ccc in cuentas.Keys)
+        {
+            if (!recuperadas.ContainsKey(ccc) &&
+                tieneProductosAsociados(ccc))
+            {
+                throw new InvalidOperationException(
+                    "La cuenta " + ccc + " tiene productos asociados");
+            }
+        }
+
+        cuentas = recuperadas;
     }
 }
 
@@ -149,7 +228,7 @@ public class PersistenciaCuentasXml
         raiz.Save(ruta);
     }
 
-    public static GestionCuentas Cargar(string ruta)
+    public static void Cargar(GestionCuentas gestor, string ruta)
     {
         XElement raiz = XElement.Load(ruta);
 
@@ -158,7 +237,7 @@ public class PersistenciaCuentasXml
             throw new FormatException("El archivo XML no es válido");
         }
 
-        GestionCuentas gestor = new GestionCuentas();
+        List<Cuenta> cuentasGuardadas = new List<Cuenta>();
 
         foreach (XElement nodoCuenta in raiz.Elements("Cuenta"))
         {
@@ -224,10 +303,11 @@ public class PersistenciaCuentasXml
             //restaurar el saldo
             cuenta.RestaurarDatos(saldo, ultimoMesInteres, movimientos);
 
-            //añadir la cuenta al gestor
-            gestor.CrearCuenta(cuenta);
+            //añadir la cuenta a la lista
+            cuentasGuardadas.Add(cuenta);
         }
-        return gestor;
+
+        gestor.RestaurarCuentas(cuentasGuardadas);
     }
 
     //Obtener un elemento obligatorio del XML

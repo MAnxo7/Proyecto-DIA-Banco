@@ -1,35 +1,52 @@
-using PROYECTO;
+using System;
+using System.Linq;
+using logica;
+using GestionBancaria;
 
 namespace Logica;
+
 public class Banco
 {
     private static Banco? Instancia = null;
 
-    public GestionClientes gestionBancaria{get;}
-    public GestionCuentas gestionCuentas{get;}
-    public GestionPrestamos gestionPrestamos{get;}
-    public GestionTransferencias  gestionTransferencias{get;}
+    public GestionClientes gestionBancaria { get; }
+    public GestionCuentas gestionCuentas { get; }
+    public GestionPrestamos gestionPrestamos { get; }
+    public GestionTransferencias gestionTransferencias { get; }
 
     private Func<string, bool> existeCuenta;
 
     private Banco()
     {
         gestionBancaria = new();
-        gestionCuentas = new();
-        gestionPrestamos = new();
 
-        existeCuenta = (ccc) => gestionCuentas.ObtenerCuenta(ccc) is not null;
+        gestionCuentas = new(
+            dni => gestionBancaria.Existe(dni),
+            ccc => TieneProductosAsociados(ccc)
+        );
+
+        existeCuenta = ccc => gestionCuentas.ExisteCuenta(ccc);
+
+        gestionPrestamos = new(existeCuenta);
         gestionTransferencias = new(existeCuenta);
     }
 
-    public Banco getInstancia()
+    public static Banco getInstancia()
     {
         if (Instancia == null)
         {
-            return new();
-        } 
+            Instancia = new Banco();
+        }
 
         return Instancia;
+    }
+
+    private bool TieneProductosAsociados(string ccc)
+    {
+        return gestionPrestamos.BuscaPorCuenta(ccc).Count > 0
+            || gestionTransferencias.GetAllTransferencias()
+                .Any(t => t.CCC_Origen == ccc ||
+                          t.CCC_Destino == ccc);
     }
 
 }

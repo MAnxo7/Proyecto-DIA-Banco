@@ -4,13 +4,13 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using GestionCuentas;
+using Logica;
 
 namespace PROYECTO;
 
 public partial class GCuentasWindow : Window
 {
-    private GestorCuenta gestor;
+    private readonly GestionCuentas gestor;
     private ListBox tablaCuentas;
     private ListBox tablaMovimientos;
 
@@ -32,7 +32,7 @@ public partial class GCuentasWindow : Window
     {
         AvaloniaXamlLoader.Load(this);
 
-        gestor = new GestorCuenta();
+        gestor = Banco.getInstancia().gestionCuentas;
 
         //Obtener controles del AXAML
         tablaCuentas = this.FindControl<ListBox>("TablaCuentas")!;
@@ -377,10 +377,7 @@ public partial class GCuentasWindow : Window
                 "Debes indicar la ruta del archivo XML");
         }
 
-        GestorCuenta gestorRecuperado =
-            PersistenciaCuentasXml.Cargar(ruta);
-
-        gestor = gestorRecuperado;
+        PersistenciaCuentasXml.Cargar(gestor, ruta);
 
         estado.Content = "Cuentas recuperadas correctamente";
     }
