@@ -13,9 +13,15 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        // Carga automática al arrancar (banco.xml)
+        Logica.Banco.getInstancia().Iniciar();
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new TransferenciasWindow();
+            desktop.MainWindow = new PrincipalWindow();
+
+            // Guardado automático al cerrar la aplicación
+            desktop.Exit += (_, _) => Logica.Banco.getInstancia().Autoguardar();
         }
 
         base.OnFrameworkInitializationCompleted();

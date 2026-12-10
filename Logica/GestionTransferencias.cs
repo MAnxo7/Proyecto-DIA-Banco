@@ -20,6 +20,7 @@ public class GestionTransferencias
     // YA QUE, no podemos crear existeCuenta se tiene que pasar si o si desde Banco y no creo que se pueda XMLizar. (Por eso la advertencia)
     private GestionTransferencias(int actual_id) 
     {
+        existeCuenta = _ => true;
         transferencias_dict = new Dictionary<int,Transferencia>();
         actualID = actual_id;
     }
@@ -45,17 +46,18 @@ public class GestionTransferencias
                                 string CCC_Destino, 
                                 decimal importe, 
                                 DateTime fecha,
-                                bool tipo_periodica = false
+                                bool tipo_periodica = false,
+                                bool destinoExterno = false
     ){
         if (!existeCuenta(CCC_Origen))
         {
             throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
         }
-        if (!existeCuenta(CCC_Destino))
+        if (!destinoExterno && !existeCuenta(CCC_Destino))
         {
             throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
         }
-        if (importe > 0)
+        if (importe <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(importe),"Importe negativo insertado para una transferencia");
         }
@@ -76,17 +78,18 @@ public class GestionTransferencias
                                     string? CCC_Destino = null, 
                                     decimal? Importe = null, 
                                     DateTime? Fecha = null,
-                                    bool? tipo_periodica = null)
+                                    bool? tipo_periodica = null,
+                                    bool destinoExterno = false)
     {
-        if (CCC_Origen is not null && existeCuenta(CCC_Origen))
+        if (CCC_Origen is not null && !existeCuenta(CCC_Origen))
         {
             throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
         }
-        if (CCC_Destino is not null && !existeCuenta(CCC_Destino))
+        if (CCC_Destino is not null && !destinoExterno && !existeCuenta(CCC_Destino))
         {
             throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
         }
-        if (Importe is not null && Importe > 0)
+        if (Importe is not null && Importe <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(Importe),"Importe negativo insertado para una transferencia");
         }
@@ -112,6 +115,14 @@ public class GestionTransferencias
         root.Add(transferencias);
 
         root.Save(ruta_fichero);
+    }
+
+    // Carga el XML en ESTE gestor (mantiene existeCuenta, el que pasa Banco)
+    public void Recuperar(string ruta_fichero)
+    {
+        GestionTransferencias cargado = CargarDeXML(ruta_fichero);
+        transferencias_dict = cargado.transferencias_dict;
+        actualID = cargado.actualID;
     }
 
     public static GestionTransferencias CargarDeXML(string ruta_fichero)

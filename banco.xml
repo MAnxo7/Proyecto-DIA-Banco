@@ -1,0 +1,1082 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<banco>
+  <clientes>
+    <cliente dni="45142787C">
+      <nombre>Pbalof</nombre>
+      <telefono>666666666</telefono>
+      <email>pablo@gmail.com</email>
+      <direccion>ajajajajaja</direccion>
+    </cliente>
+    <cliente dni="00000000T">
+      <nombre>jajaja</nombre>
+      <telefono>666666666</telefono>
+      <email>pablo@gmail.com</email>
+      <direccion>ajjajajaja</direccion>
+    </cliente>
+    <cliente dni="99418469A">
+      <nombre>Martina Martínez Castro</nombre>
+      <telefono>716825701</telefono>
+      <email>martina.martinez69@gmail.com</email>
+      <direccion>Calle Ronda de Don Bosco, 75, Pontevedra</direccion>
+    </cliente>
+    <cliente dni="55601865D">
+      <nombre>Elena Rodríguez Gómez</nombre>
+      <telefono>637873259</telefono>
+      <email>elena.rodriguez55@gmail.com</email>
+      <direccion>Avenida de García Barbón, 63, Lugo</direccion>
+    </cliente>
+    <cliente dni="82663903V">
+      <nombre>Lucía Castro Pérez</nombre>
+      <telefono>665355700</telefono>
+      <email>lucia.castro82@gmail.com</email>
+      <direccion>Rúa do Príncipe, 19, Lugo</direccion>
+    </cliente>
+    <cliente dni="80346429T">
+      <nombre>Martina González García</nombre>
+      <telefono>660920674</telefono>
+      <email>martina.gonzalez33@gmail.com</email>
+      <direccion>Rúa do Príncipe, 36, Pontevedra</direccion>
+    </cliente>
+    <cliente dni="58934526Q">
+      <nombre>Manuel Ruiz Martínez</nombre>
+      <telefono>697414878</telefono>
+      <email>manuel.ruiz65@gmail.com</email>
+      <direccion>Avenida de García Barbón, 9, Madrid</direccion>
+    </cliente>
+    <cliente dni="31482260K">
+      <nombre>Carmen Romero García</nombre>
+      <telefono>733375591</telefono>
+      <email>carmen.romero88@gmail.com</email>
+      <direccion>Avenida de García Barbón, 88, Pontevedra</direccion>
+    </cliente>
+    <cliente dni="89914965F">
+      <nombre>Sofía Díaz Moreno</nombre>
+      <telefono>681316638</telefono>
+      <email>sofia.diaz27@gmail.com</email>
+      <direccion>Rúa Real, 51, Santiago de Compostela</direccion>
+    </cliente>
+    <cliente dni="27576233S">
+      <nombre>Lucía Gómez Romero</nombre>
+      <telefono>748299576</telefono>
+      <email>lucia.gomez64@gmail.com</email>
+      <direccion>Calle Ronda de Don Bosco, 86, Pontevedra</direccion>
+    </cliente>
+    <cliente dni="24209632Q">
+      <nombre>Álvaro Hernández Castro</nombre>
+      <telefono>737304395</telefono>
+      <email>alvaro.hernandez17@gmail.com</email>
+      <direccion>Paseo de Alfonso XII, 110, Lugo</direccion>
+    </cliente>
+    <cliente dni="99858772V">
+      <nombre>Valeria Rodríguez Pérez</nombre>
+      <telefono>628140868</telefono>
+      <email>valeria.rodriguez88@gmail.com</email>
+      <direccion>Avenida de Castelao, 39, Pontevedra</direccion>
+    </cliente>
+    <cliente dni="56342261N">
+      <nombre>Carmen Iglesias Álvarez</nombre>
+      <telefono>743951016</telefono>
+      <email>carmen.iglesias12@gmail.com</email>
+      <direccion>Calle Ronda de Don Bosco, 37, Santiago de Compostela</direccion>
+    </cliente>
+    <cliente dni="50120202M">
+      <nombre>Valeria García Pérez</nombre>
+      <telefono>667283405</telefono>
+      <email>valeria.garcia73@gmail.com</email>
+      <direccion>Calle Gran Vía, 112, Madrid</direccion>
+    </cliente>
+  </clientes>
+  <Cuentas>
+    <Cuenta>
+      <CCC>11111111111111111111</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>4550</Saldo>
+      <FechaApertura>2026-12-10T13:19:48.9793766+01:00</FechaApertura>
+      <InteresMensual>1000</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>45142787C</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>5</Importe>
+          <Fecha>2026-12-10T13:29:58.5216691+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>4545</Importe>
+          <Fecha>2026-12-10T13:36:52.0481352+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>22222222222222222222</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>20340.57</Saldo>
+      <FechaApertura>2026-12-10T13:20:07.0989668+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>00000000T</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>1000</Importe>
+          <Fecha>2026-12-10T13:23:08.9519458+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>19340.57</Importe>
+          <Fecha>2026-12-10T13:34:19.7546422+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>44444444444444444444</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>199999999999999950.31</Saldo>
+      <FechaApertura>2026-12-10T13:21:53.4075057+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>45142787C</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>200000000000000000</Importe>
+          <Fecha>2026-12-10T13:22:29.0387821+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>1000</Importe>
+          <Fecha>2026-12-10T13:23:08.9512213+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>5</Importe>
+          <Fecha>2026-12-10T13:29:58.5212578+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>955.31</Importe>
+          <Fecha>2026-12-10T13:34:19.7546478+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01827688081752545984</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>33481.82</Saldo>
+      <FechaApertura>2025-12-20T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99418469A</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>11550</Importe>
+          <Fecha>2026-12-10T13:34:19.7516297+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>27900</Importe>
+          <Fecha>2026-12-10T13:34:19.7525185+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>955.31</Importe>
+          <Fecha>2026-12-10T13:34:19.7546474+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>438.16</Importe>
+          <Fecha>2026-12-10T13:34:19.7546526+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>5451.03</Importe>
+          <Fecha>2026-12-10T13:34:19.7546597+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00494416796443445321</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>21470.11</Saldo>
+      <FechaApertura>2024-04-12T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0.99</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99418469A</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>4300</Importe>
+          <Fecha>2026-12-10T13:34:19.7516695+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>15300</Importe>
+          <Fecha>2026-12-10T13:34:19.7526404+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>281.81</Importe>
+          <Fecha>2026-12-10T13:34:19.7546297+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>631.42</Importe>
+          <Fecha>2026-12-10T13:34:19.7546311+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>956.88</Importe>
+          <Fecha>2026-12-10T13:34:19.7546584+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01828459937233649242</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>13950</Saldo>
+      <FechaApertura>2026-04-19T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0.69</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99418469A</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>13950</Importe>
+          <Fecha>2026-12-10T13:34:19.7516744+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21007181667120585718</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>6134.98</Saldo>
+      <FechaApertura>2022-11-25T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>55601865D</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>7450</Importe>
+          <Fecha>2026-12-10T13:34:19.7516773+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>358.14</Importe>
+          <Fecha>2026-12-10T13:34:19.7546134+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>956.88</Importe>
+          <Fecha>2026-12-10T13:34:19.7546581+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21000071307391003763</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>12966.45</Saldo>
+      <FechaApertura>2026-04-12T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>82663903V</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>15350</Importe>
+          <Fecha>2026-12-10T13:34:19.751688+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>700.25</Importe>
+          <Fecha>2026-12-10T13:34:19.7546277+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>1699.78</Importe>
+          <Fecha>2026-12-10T13:34:19.7546355+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>1384.02</Importe>
+          <Fecha>2026-12-10T13:34:19.7546434+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21005115906703170016</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>232550</Saldo>
+      <FechaApertura>2025-05-05T00:00:00+02:00</FechaApertura>
+      <InteresMensual>2.60</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>82663903V</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>12550</Importe>
+          <Fecha>2026-12-10T13:34:19.7518276+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>220000</Importe>
+          <Fecha>2026-12-10T13:34:19.7527202+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00491095580762756891</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>3794.58</Saldo>
+      <FechaApertura>2025-12-09T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>80346429T</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>5750</Importe>
+          <Fecha>2026-12-10T13:34:19.7518338+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>700.25</Importe>
+          <Fecha>2026-12-10T13:34:19.7546272+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>536.65</Importe>
+          <Fecha>2026-12-10T13:34:19.7546512+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>718.52</Importe>
+          <Fecha>2026-12-10T13:34:19.7546535+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21002603925004901100</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>17883.80</Saldo>
+      <FechaApertura>2024-07-10T00:00:00+02:00</FechaApertura>
+      <InteresMensual>1.29</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>80346429T</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>14800</Importe>
+          <Fecha>2026-12-10T13:34:19.7518371+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>1699.78</Importe>
+          <Fecha>2026-12-10T13:34:19.7546358+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>1384.02</Importe>
+          <Fecha>2026-12-10T13:34:19.7546437+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00496904336145190596</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>19137.44</Saldo>
+      <FechaApertura>2024-07-27T00:00:00+02:00</FechaApertura>
+      <InteresMensual>1.07</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>80346429T</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>500</Importe>
+          <Fecha>2026-12-10T13:34:19.75184+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>475.68</Importe>
+          <Fecha>2026-12-10T13:34:19.7546375+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>18161.76</Importe>
+          <Fecha>2026-12-10T13:34:19.7546405+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00492745896877399124</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>2374.32</Saldo>
+      <FechaApertura>2023-03-20T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>58934526Q</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>2850</Importe>
+          <Fecha>2026-12-10T13:34:19.751843+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>475.68</Importe>
+          <Fecha>2026-12-10T13:34:19.754637+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00819481040882365362</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>15450</Saldo>
+      <FechaApertura>2026-08-13T00:00:00+02:00</FechaApertura>
+      <InteresMensual>2.14</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>58934526Q</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>15450</Importe>
+          <Fecha>2026-12-10T13:34:19.7518459+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20807451683032693792</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>14750</Saldo>
+      <FechaApertura>2024-07-12T00:00:00+02:00</FechaApertura>
+      <InteresMensual>1.74</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>58934526Q</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>14750</Importe>
+          <Fecha>2026-12-10T13:34:19.7518485+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01823735404155326358</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>3116.34</Saldo>
+      <FechaApertura>2023-07-14T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>31482260K</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>4200</Importe>
+          <Fecha>2026-12-10T13:34:19.7518511+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>171.07</Importe>
+          <Fecha>2026-12-10T13:34:19.7546255+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>344.43</Importe>
+          <Fecha>2026-12-10T13:34:19.7546341+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>568.16</Importe>
+          <Fecha>2026-12-10T13:34:19.7546384+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20808196083721986218</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>7500</Saldo>
+      <FechaApertura>2023-10-19T00:00:00+02:00</FechaApertura>
+      <InteresMensual>1.16</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>31482260K</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>7500</Importe>
+          <Fecha>2026-12-10T13:34:19.7518594+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00496060157656226276</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>32371.07</Saldo>
+      <FechaApertura>2024-09-14T00:00:00+02:00</FechaApertura>
+      <InteresMensual>2.31</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>31482260K</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>13700</Importe>
+          <Fecha>2026-12-10T13:34:19.7518676+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>18500</Importe>
+          <Fecha>2026-12-10T13:34:19.752724+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>171.07</Importe>
+          <Fecha>2026-12-10T13:34:19.754626+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00496454271871154909</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>37030.31</Saldo>
+      <FechaApertura>2023-09-30T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>89914965F</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>16000</Importe>
+          <Fecha>2026-12-10T13:34:19.7518703+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>19900</Importe>
+          <Fecha>2026-12-10T13:34:19.7527255+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>411.79</Importe>
+          <Fecha>2026-12-10T13:34:19.7544054+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>718.52</Importe>
+          <Fecha>2026-12-10T13:34:19.7546538+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20803545810487933415</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>11500</Saldo>
+      <FechaApertura>2024-02-18T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0.52</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>89914965F</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>11500</Importe>
+          <Fecha>2026-12-10T13:34:19.7518731+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00810117865786373918</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>199965.89</Saldo>
+      <FechaApertura>2025-05-19T00:00:00+02:00</FechaApertura>
+      <InteresMensual>1.13</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>89914965F</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>6450</Importe>
+          <Fecha>2026-12-10T13:34:19.7518759+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>179000</Importe>
+          <Fecha>2026-12-10T13:34:19.7527269+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>14515.89</Importe>
+          <Fecha>2026-12-10T13:34:19.7546464+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01821214940409844340</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>7809.51</Saldo>
+      <FechaApertura>2025-07-17T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>27576233S</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>8850</Importe>
+          <Fecha>2026-12-10T13:34:19.7518787+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>602.33</Importe>
+          <Fecha>2026-12-10T13:34:19.7546329+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>438.16</Importe>
+          <Fecha>2026-12-10T13:34:19.7546523+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21008395013794549699</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>1900</Saldo>
+      <FechaApertura>2024-02-26T00:00:00+01:00</FechaApertura>
+      <InteresMensual>1.47</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>27576233S</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>1900</Importe>
+          <Fecha>2026-12-10T13:34:19.7518815+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00496488484226375825</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>25362.68</Saldo>
+      <FechaApertura>2025-03-15T00:00:00+01:00</FechaApertura>
+      <InteresMensual>1.20</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>27576233S</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>6400</Importe>
+          <Fecha>2026-12-10T13:34:19.7518883+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>358.14</Importe>
+          <Fecha>2026-12-10T13:34:19.7546141+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>13153.51</Importe>
+          <Fecha>2026-12-10T13:34:19.7546494+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>5451.03</Importe>
+          <Fecha>2026-12-10T13:34:19.7546602+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01824448354978446562</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>8860.65</Saldo>
+      <FechaApertura>2023-10-30T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>24209632Q</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>10700</Importe>
+          <Fecha>2026-12-10T13:34:19.751891+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>631.42</Importe>
+          <Fecha>2026-12-10T13:34:19.7546308+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>1207.93</Importe>
+          <Fecha>2026-12-10T13:34:19.7546568+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20801802016098938094</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>23950</Saldo>
+      <FechaApertura>2025-03-17T00:00:00+01:00</FechaApertura>
+      <InteresMensual>2.01</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>24209632Q</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>18250</Importe>
+          <Fecha>2026-12-10T13:34:19.7518938+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>5700</Importe>
+          <Fecha>2026-12-10T13:34:19.7527283+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00498530179105983532</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>4134.59</Saldo>
+      <FechaApertura>2023-11-26T00:00:00+01:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99858772V</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>4400</Importe>
+          <Fecha>2026-12-10T13:34:19.7518966+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>265.41</Importe>
+          <Fecha>2026-12-10T13:34:19.7546241+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00490980665281048905</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>95644.43</Saldo>
+      <FechaApertura>2023-05-13T00:00:00+02:00</FechaApertura>
+      <InteresMensual>2.94</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99858772V</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>19300</Importe>
+          <Fecha>2026-12-10T13:34:19.7518993+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>76000</Importe>
+          <Fecha>2026-12-10T13:34:19.7527298+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>344.43</Importe>
+          <Fecha>2026-12-10T13:34:19.7546344+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20804306401820518634</CCC>
+      <Tipo>Ahorro</Tipo>
+      <Saldo>234750</Saldo>
+      <FechaApertura>2024-11-07T00:00:00+01:00</FechaApertura>
+      <InteresMensual>1.54</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>99858772V</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>6750</Importe>
+          <Fecha>2026-12-10T13:34:19.7519022+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>228000</Importe>
+          <Fecha>2026-12-10T13:34:19.752731+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>01825945837281314650</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>3414.33</Saldo>
+      <FechaApertura>2026-05-11T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>56342261N</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>2900</Importe>
+          <Fecha>2026-12-10T13:34:19.7519048+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>411.79</Importe>
+          <Fecha>2026-12-10T13:34:19.7544025+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>281.81</Importe>
+          <Fecha>2026-12-10T13:34:19.7546294+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>1207.93</Importe>
+          <Fecha>2026-12-10T13:34:19.7546571+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>00497337185547448881</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>15400</Saldo>
+      <FechaApertura>2026-02-23T00:00:00+01:00</FechaApertura>
+      <InteresMensual>1.53</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>56342261N</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>15400</Importe>
+          <Fecha>2026-12-10T13:34:19.7519076+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>21003871694056681673</CCC>
+      <Tipo>Vivienda</Tipo>
+      <Saldo>15768.16</Saldo>
+      <FechaApertura>2023-02-18T00:00:00+01:00</FechaApertura>
+      <InteresMensual>1.44</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>56342261N</Titular>
+        <Titular>99418469A</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>15200</Importe>
+          <Fecha>2026-12-10T13:34:19.7519153+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>568.16</Importe>
+          <Fecha>2026-12-10T13:34:19.7546387+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+    <Cuenta>
+      <CCC>20809257482891620846</CCC>
+      <Tipo>Corriente</Tipo>
+      <Saldo>72278.27</Saldo>
+      <FechaApertura>2023-03-30T00:00:00+02:00</FechaApertura>
+      <InteresMensual>0</InteresMensual>
+      <UltimoMesInteres />
+      <Titulares>
+        <Titular>50120202M</Titular>
+      </Titulares>
+      <Movimientos>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>11450</Importe>
+          <Fecha>2026-12-10T13:34:19.7519182+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Deposito</Tipo>
+          <Importe>126000</Importe>
+          <Fecha>2026-12-10T13:34:19.7527322+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>18161.76</Importe>
+          <Fecha>2026-12-10T13:34:19.7546402+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>19340.57</Importe>
+          <Fecha>2026-12-10T13:34:19.7546419+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>14515.89</Importe>
+          <Fecha>2026-12-10T13:34:19.7546451+01:00</Fecha>
+        </Movimiento>
+        <Movimiento>
+          <Tipo>Retirada</Tipo>
+          <Importe>13153.51</Importe>
+          <Fecha>2026-12-10T13:34:19.7546491+01:00</Fecha>
+        </Movimiento>
+      </Movimientos>
+    </Cuenta>
+  </Cuentas>
+  <prestamos siguienteId="13">
+    <prestamo id="1" tipo="Consumo">
+      <ccc>44444444444444444444</ccc>
+      <importePedido>200000000000000000</importePedido>
+      <numCuotas>12</numCuotas>
+      <fecha>2026-12-10</fecha>
+    </prestamo>
+    <prestamo id="2" tipo="Consumo">
+      <ccc>01827688081752545984</ccc>
+      <importePedido>27900</importePedido>
+      <numCuotas>96</numCuotas>
+      <fecha>2026-09-14</fecha>
+    </prestamo>
+    <prestamo id="3" tipo="Consumo">
+      <ccc>00494416796443445321</ccc>
+      <importePedido>15300</importePedido>
+      <numCuotas>60</numCuotas>
+      <fecha>2026-05-31</fecha>
+    </prestamo>
+    <prestamo id="4" tipo="Vivienda">
+      <ccc>21005115906703170016</ccc>
+      <importePedido>220000</importePedido>
+      <numCuotas>348</numCuotas>
+      <fecha>2026-06-18</fecha>
+    </prestamo>
+    <prestamo id="5" tipo="Consumo">
+      <ccc>00496060157656226276</ccc>
+      <importePedido>18500</importePedido>
+      <numCuotas>108</numCuotas>
+      <fecha>2025-12-25</fecha>
+    </prestamo>
+    <prestamo id="6" tipo="Consumo">
+      <ccc>00496454271871154909</ccc>
+      <importePedido>19900</importePedido>
+      <numCuotas>96</numCuotas>
+      <fecha>2026-07-26</fecha>
+    </prestamo>
+    <prestamo id="7" tipo="Vivienda">
+      <ccc>00810117865786373918</ccc>
+      <importePedido>179000</importePedido>
+      <numCuotas>48</numCuotas>
+      <fecha>2025-12-29</fecha>
+    </prestamo>
+    <prestamo id="8" tipo="Consumo">
+      <ccc>20801802016098938094</ccc>
+      <importePedido>5700</importePedido>
+      <numCuotas>48</numCuotas>
+      <fecha>2025-12-28</fecha>
+    </prestamo>
+    <prestamo id="9" tipo="Vivienda">
+      <ccc>00490980665281048905</ccc>
+      <importePedido>76000</importePedido>
+      <numCuotas>168</numCuotas>
+      <fecha>2026-01-29</fecha>
+    </prestamo>
+    <prestamo id="10" tipo="Vivienda">
+      <ccc>20804306401820518634</ccc>
+      <importePedido>228000</importePedido>
+      <numCuotas>348</numCuotas>
+      <fecha>2026-03-26</fecha>
+    </prestamo>
+    <prestamo id="11" tipo="Vivienda">
+      <ccc>20809257482891620846</ccc>
+      <importePedido>126000</importePedido>
+      <numCuotas>204</numCuotas>
+      <fecha>2026-04-07</fecha>
+    </prestamo>
+    <prestamo id="12" tipo="Consumo">
+      <ccc>11111111111111111111</ccc>
+      <importePedido>4545</importePedido>
+      <numCuotas>12</numCuotas>
+      <fecha>2026-12-10</fecha>
+    </prestamo>
+  </prestamos>
+  <gestor_transferencias>
+    <actualID>27</actualID>
+    <transferencias>
+      <Transferencia ID="1" CCC_Origen="adfdsdedfsds" CCC_Destino="dasasadssad" Importe="1" Fecha="2026-11-05T00:00:00" EsPeriodica="false" />
+      <Transferencia ID="2" CCC_Origen="44444444444444444444" CCC_Destino="22222222222222222222" Importe="1000" Fecha="2026-12-10T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="3" CCC_Origen="44444444444444444444" CCC_Destino="11111111111111111111" Importe="5" Fecha="2026-12-10T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="4" CCC_Origen="01825945837281314650" CCC_Destino="00496454271871154909" Importe="411.79" Fecha="2026-09-18T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="5" CCC_Origen="21007181667120585718" CCC_Destino="00496488484226375825" Importe="358.14" Fecha="2026-11-12T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="6" CCC_Origen="00498530179105983532" CCC_Destino="00815255035408149984" Importe="265.41" Fecha="2026-07-05T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="7" CCC_Origen="01823735404155326358" CCC_Destino="00496060157656226276" Importe="171.07" Fecha="2026-09-17T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="8" CCC_Origen="00491095580762756891" CCC_Destino="21000071307391003763" Importe="700.25" Fecha="2026-11-26T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="9" CCC_Origen="01825945837281314650" CCC_Destino="00494416796443445321" Importe="281.81" Fecha="2026-08-04T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="10" CCC_Origen="01824448354978446562" CCC_Destino="00494416796443445321" Importe="631.42" Fecha="2026-11-10T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="11" CCC_Origen="01821214940409844340" CCC_Destino="20808483875250084793" Importe="602.33" Fecha="2026-09-13T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="12" CCC_Origen="01823735404155326358" CCC_Destino="00490980665281048905" Importe="344.43" Fecha="2026-11-17T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="13" CCC_Origen="21000071307391003763" CCC_Destino="21002603925004901100" Importe="1699.78" Fecha="2026-10-14T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="14" CCC_Origen="00492745896877399124" CCC_Destino="00496904336145190596" Importe="475.68" Fecha="2026-12-05T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="15" CCC_Origen="01823735404155326358" CCC_Destino="21003871694056681673" Importe="568.16" Fecha="2026-10-11T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="16" CCC_Origen="20809257482891620846" CCC_Destino="00496904336145190596" Importe="18161.76" Fecha="2026-09-05T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="17" CCC_Origen="20809257482891620846" CCC_Destino="22222222222222222222" Importe="19340.57" Fecha="2026-11-09T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="18" CCC_Origen="21000071307391003763" CCC_Destino="21002603925004901100" Importe="1384.02" Fecha="2026-10-21T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="19" CCC_Origen="20809257482891620846" CCC_Destino="00810117865786373918" Importe="14515.89" Fecha="2026-10-10T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="20" CCC_Origen="01827688081752545984" CCC_Destino="44444444444444444444" Importe="955.31" Fecha="2026-10-29T00:00:00+01:00" EsPeriodica="true" />
+      <Transferencia ID="21" CCC_Origen="20809257482891620846" CCC_Destino="00496488484226375825" Importe="13153.51" Fecha="2026-08-13T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="22" CCC_Origen="00491095580762756891" CCC_Destino="01821019800560696789" Importe="536.65" Fecha="2026-10-13T00:00:00+02:00" EsPeriodica="false" />
+      <Transferencia ID="23" CCC_Origen="01821214940409844340" CCC_Destino="01827688081752545984" Importe="438.16" Fecha="2026-11-22T00:00:00+01:00" EsPeriodica="false" />
+      <Transferencia ID="24" CCC_Origen="00491095580762756891" CCC_Destino="00496454271871154909" Importe="718.52" Fecha="2026-10-01T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="25" CCC_Origen="01824448354978446562" CCC_Destino="01825945837281314650" Importe="1207.93" Fecha="2026-06-14T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="26" CCC_Origen="21007181667120585718" CCC_Destino="00494416796443445321" Importe="956.88" Fecha="2026-09-20T00:00:00+02:00" EsPeriodica="true" />
+      <Transferencia ID="27" CCC_Origen="01827688081752545984" CCC_Destino="00496488484226375825" Importe="5451.03" Fecha="2026-09-25T00:00:00+02:00" EsPeriodica="false" />
+    </transferencias>
+  </gestor_transferencias>
+</banco>

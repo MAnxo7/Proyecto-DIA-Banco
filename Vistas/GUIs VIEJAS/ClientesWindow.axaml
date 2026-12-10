@@ -1,83 +1,106 @@
-<Window xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:m="using:Logica"
         mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
-        x:Class="PROYECTO.ClientesWindow"
-        Width="1100" Height="650"
-        Title="Gestión de clientes">
-    <Grid RowDefinitions="Auto,*,Auto"
-          ColumnDefinitions="2*,*"
-          RowSpacing="14"
-          ColumnSpacing="14"
-          Margin="16">
-
-        <!-- Barra de botones -->
-        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto">
-            <Button Grid.Column="0" Content="+Nuevo cliente" Name="NuevoClienteBtn" />
-
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                <Button Content="Cargar de XML" Name="CargarXMLBtn" />
-                <Button Content="Guardar en XML" Name="GuardarXMLBtn" />
-            </StackPanel>
-        </Grid>
-
-        <!-- Listado -->
-        <Grid Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,Auto,*" RowSpacing="6">
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="Buscar:" VerticalAlignment="Center" />
-                <TextBox Name="BuscarTxt" Width="300" />
-            </StackPanel>
-
-            <Grid Grid.Row="1" ColumnDefinitions="100,*,110,*" Margin="12,0,12,0">
-                <TextBlock Grid.Column="0" Text="DNI" FontWeight="SemiBold" />
-                <TextBlock Grid.Column="1" Text="Nombre" FontWeight="SemiBold" />
-                <TextBlock Grid.Column="2" Text="Teléfono" FontWeight="SemiBold" />
-                <TextBlock Grid.Column="3" Text="Email" FontWeight="SemiBold" />
-            </Grid>
-
-            <ListBox Grid.Row="2" Name="ListaClientes">
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="m:Cliente">
-                        <Grid ColumnDefinitions="100,*,110,*">
-                            <TextBlock Grid.Column="0" Text="{Binding Dni}" />
-                            <TextBlock Grid.Column="1" Text="{Binding Nombre}" TextTrimming="CharacterEllipsis" />
-                            <TextBlock Grid.Column="2" Text="{Binding Telefono}" />
-                            <TextBlock Grid.Column="3" Text="{Binding Email}" TextTrimming="CharacterEllipsis" />
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </Grid>
-
-        <!-- Formulario -->
-        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
-            <TextBlock Name="ModoTxt" Text="Nuevo cliente" FontSize="18" FontWeight="Bold" />
-
-            <TextBlock Text="DNI / NIE" />
-            <TextBox Name="DniTxt" MaxLength="9" />
-
-            <TextBlock Text="Nombre" />
-            <TextBox Name="NombreTxt" />
-
-            <TextBlock Text="Teléfono" />
-            <TextBox Name="TelefonoTxt" />
-
-            <TextBlock Text="Email" />
-            <TextBox Name="EmailTxt" />
-
-            <TextBlock Text="Dirección postal" />
-            <TextBox Name="DireccionTxt" AcceptsReturn="True" TextWrapping="Wrap" Height="60" />
-
-            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                <Button Content="Guardar" Name="GuardarBtn" Classes="accent" />
-                <Button Content="Cancelar" Name="CancelarBtn" />
-                <Button Content="Eliminar" Name="EliminarBtn" IsEnabled="False" />
-            </StackPanel>
-        </StackPanel>
+        x:Class="PROYECTO.ClientesWindow">
+    <DockPanel>
 
         <!-- Barra de estado -->
-        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Name="EstadoTxt" TextWrapping="Wrap" />
-    </Grid>
-</Window>
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Borde}"
+                BorderThickness="0,1,0,0" Padding="24,8">
+            <TextBlock Name="EstadoTxt" TextWrapping="Wrap" FontSize="12" />
+        </Border>
+
+        <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
+
+            <!-- ======================= Listado ======================= -->
+            <Border Grid.Column="0" Classes="tarjeta">
+                <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="seccion" Text="Clientes" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Name="NuevoClienteBtn" Content="+ Nuevo cliente" Classes="accent" />
+                    </Grid>
+                    <TextBox Grid.Row="1" Name="BuscarTxt" PlaceholderText="Buscar por DNI, nombre, teléfono o email…" />
+                    <Grid Grid.Row="2" ColumnDefinitions="100,*,100,*" Margin="12,0">
+                        <TextBlock Grid.Column="0" Classes="columna" Text="DNI" />
+                        <TextBlock Grid.Column="1" Classes="columna" Text="NOMBRE" />
+                        <TextBlock Grid.Column="2" Classes="columna" Text="TELÉFONO" />
+                        <TextBlock Grid.Column="3" Classes="columna" Text="EMAIL" />
+                    </Grid>
+                    <ListBox Grid.Row="3" Name="ListaClientes">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:Cliente">
+                                <Grid ColumnDefinitions="100,*,100,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding Dni}" FontFamily="monospace" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Nombre}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Telefono}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Email}" Classes="suave" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- ======================= Formulario ======================= -->
+            <Border Grid.Column="1" Classes="tarjeta">
+                <ScrollViewer>
+                    <StackPanel Spacing="6">
+                        <TextBlock Name="ModoTxt" Classes="seccion" Text="Nuevo cliente" Margin="0,0,0,6" />
+
+                        <TextBlock Classes="campo" Text="DNI / NIE" />
+                        <TextBox Name="DniTxt" MaxLength="9" FontFamily="monospace" />
+
+                        <TextBlock Classes="campo" Text="Nombre" />
+                        <TextBox Name="NombreTxt" />
+
+                        <TextBlock Classes="campo" Text="Teléfono" />
+                        <TextBox Name="TelefonoTxt" />
+
+                        <TextBlock Classes="campo" Text="Email" />
+                        <TextBox Name="EmailTxt" />
+
+                        <TextBlock Classes="campo" Text="Dirección postal" />
+                        <TextBox Name="DireccionTxt" AcceptsReturn="True" TextWrapping="Wrap" Height="60" />
+
+                        <Button Name="GuardarBtn" Content="Guardar" Classes="accent grande" Margin="0,8,0,0" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0" Name="CancelarBtn" Content="Cancelar"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                            <Button Grid.Column="1" Name="EliminarBtn" Content="Dar de baja" Classes="peligro" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        </Grid>
+
+                        <!-- ============ Panel de baja (resumen + confirmación) ============ -->
+                        <Border Name="BajaPanel" IsVisible="False" Margin="0,12,0,0" Padding="14" CornerRadius="10"
+                                Background="#FFF5F5" BorderBrush="#F3C1C1" BorderThickness="1">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Dar de baja al cliente" FontWeight="Bold" Foreground="#C62828" />
+                                <TextBlock Name="ResumenBajaTxt" TextWrapping="Wrap" LineHeight="20" />
+
+                                <StackPanel Name="DestinoBajaPanel" Spacing="6">
+                                    <TextBlock Classes="campo" Text="¿A qué cuenta se transfiere el saldo?" />
+                                    <CheckBox Name="ExternaBajaChk" Content="Cuenta de otro banco" />
+                                    <ComboBox Name="DestinoBajaCombo" HorizontalAlignment="Stretch"
+                                              PlaceholderText="Elige una cuenta del banco…" />
+                                    <TextBox Name="CccExternoBajaTxt" IsVisible="False" MaxLength="20"
+                                             FontFamily="monospace" PlaceholderText="CCC de 20 dígitos" />
+                                </StackPanel>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                                    <Button Grid.Column="0" Name="CancelarBajaBtn" Content="No, volver"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                                    <Button Grid.Column="1" Name="ConfirmarBajaBtn" Content="Confirmar baja"
+                                            Background="#C62828" Foreground="White"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -137,6 +137,14 @@ public class GestionCuentas
         cuenta.Retirar(importe);
     }
 
+    // Para deshacer operaciones (anular transferencias o préstamos):
+    // retira aunque el tipo de cuenta no permita retiradas normales.
+    internal void RetirarPorAnulacion(string ccc, decimal importe)
+    {
+        Cuenta cuenta = ObtenerCuenta(ccc);
+        cuenta.RetirarPorAnulacion(importe);
+    }
+
     public decimal ConsultarSaldo(string ccc)
     {
         return ObtenerCuenta(ccc).Saldo;
@@ -387,6 +395,11 @@ public abstract class Cuenta
     public virtual void Retirar(decimal importe)
     {
         throw new InvalidOperationException("Esta cuenta no permite retiradas");
+    }
+
+    internal void RetirarPorAnulacion(decimal importe)
+    {
+        RealizarRetirada(importe);
     }
 
     protected void RealizarRetirada(decimal importe)

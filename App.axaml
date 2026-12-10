@@ -2,9 +2,110 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="PROYECTO.App"
              RequestedThemeVariant="Light">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <!-- Color principal de la aplicación (botones "accent", selección…) -->
+        <Color x:Key="SystemAccentColor">#1E4FD8</Color>
+        <Color x:Key="SystemAccentColorDark1">#1A43B8</Color>
+        <Color x:Key="SystemAccentColorLight1">#3D6BEA</Color>
+
+        <SolidColorBrush x:Key="FondoApp" Color="#F3F5FA" />
+        <SolidColorBrush x:Key="Primario" Color="#1E4FD8" />
+        <SolidColorBrush x:Key="TextoSuave" Color="#6B7280" />
+        <SolidColorBrush x:Key="Borde" Color="#E3E7EF" />
+    </Application.Resources>
 
     <Application.Styles>
         <FluentTheme />
+
+        <!-- Fondo de todas las ventanas -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{StaticResource FondoApp}" />
+        </Style>
+
+        <!-- Tarjetas blancas con sombra -->
+        <Style Selector="Border.tarjeta">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="BorderBrush" Value="{StaticResource Borde}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BoxShadow" Value="0 2 10 0 #14000000" />
+        </Style>
+
+        <!-- Cabecera azul de las ventanas -->
+        <Style Selector="Border.cabecera">
+            <Setter Property="Background" Value="{StaticResource Primario}" />
+            <Setter Property="Padding" Value="24,16" />
+        </Style>
+        <Style Selector="Border.cabecera TextBlock">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Textos -->
+        <Style Selector="TextBlock.titulo">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="TextBlock.seccion">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.suave">
+            <Setter Property="Foreground" Value="{StaticResource TextoSuave}" />
+        </Style>
+        <Style Selector="TextBlock.columna">
+            <Setter Property="Foreground" Value="{StaticResource TextoSuave}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.campo">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource TextoSuave}" />
+            <Setter Property="Margin" Value="0,4,0,0" />
+        </Style>
+
+        <!-- Listas sin borde y con filas más aireadas -->
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,1" />
+        </Style>
+
+        <!-- Botones -->
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+        <Style Selector="Button.grande">
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <!-- Botón "Inicio" sobre la cabecera azul -->
+        <Style Selector="Button.volver">
+            <Setter Property="Background" Value="#33FFFFFF" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+        <Style Selector="Button.volver:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#55FFFFFF" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style Selector="Button.peligro">
+            <Setter Property="Foreground" Value="#C62828" />
+        </Style>
+
+        <Style Selector="TextBox, ComboBox, NumericUpDown, CalendarDatePicker">
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
     </Application.Styles>
 </Application>

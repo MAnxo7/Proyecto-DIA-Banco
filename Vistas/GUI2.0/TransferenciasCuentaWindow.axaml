@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:m="using:Logica"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
+        x:Class="PROYECTO.TransferenciasCuentaWindow">
+    <DockPanel>
+
+        <!-- Resumen: cuenta y saldo -->
+        <Border DockPanel.Dock="Top" Classes="tarjeta" Margin="24,20,24,0" Padding="20,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="campo" Text="Cuenta" Margin="0" />
+                    <TextBlock Name="CuentaTxt" FontFamily="monospace" FontSize="16" FontWeight="SemiBold" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Classes="campo" Text="Saldo disponible" Margin="0" HorizontalAlignment="Right" />
+                    <TextBlock Name="SaldoTxt" FontSize="24" FontWeight="Bold"
+                               Foreground="{StaticResource Primario}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Barra de estado -->
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Borde}"
+                BorderThickness="0,1,0,0" Padding="24,8">
+            <TextBlock Name="EstadoTxt" TextWrapping="Wrap" FontSize="12" />
+        </Border>
+
+        <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
+
+            <!-- ============ Listado de transferencias de la cuenta ============ -->
+            <Border Grid.Column="0" Classes="tarjeta">
+                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
+                    <TextBlock Classes="seccion" Text="Movimientos de la cuenta" />
+                    <Grid Grid.Row="1" ColumnDefinitions="40,*,110,90" Margin="12,0">
+                        <TextBlock Grid.Column="0" Classes="columna" Text="ID" />
+                        <TextBlock Grid.Column="1" Classes="columna" Text="ORIGEN → DESTINO" />
+                        <TextBlock Grid.Column="2" Classes="columna" Text="IMPORTE" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Classes="columna" Text="FECHA" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ListBox Grid.Row="2" Name="ListaTransferencias">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:Transferencia">
+                                <Grid ColumnDefinitions="40,*,110,90">
+                                    <TextBlock Grid.Column="0" Text="{Binding Id_transferencia}" Classes="suave" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding CCC_Origen}" FontFamily="monospace" FontSize="12" />
+                                        <TextBlock Text="{Binding CCC_Destino, StringFormat='→ {0}'}" FontFamily="monospace" FontSize="12" />
+                                        <TextBlock Text="Periódica" IsVisible="{Binding EsPeriodica}"
+                                                   FontSize="11" Foreground="{StaticResource Primario}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding Importe, StringFormat='{}{0:N2} €'}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                               Classes="suave" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- ============ Formulario: nueva / modificar / anular ============ -->
+            <Border Grid.Column="1" Classes="tarjeta">
+                <ScrollViewer>
+                    <StackPanel Spacing="6">
+                        <TextBlock Name="ModoTxt" Classes="seccion" Text="Nueva transferencia" Margin="0,0,0,6" />
+
+                        <TextBlock Classes="campo" Text="Cuenta de origen" />
+                        <TextBox Name="CccOrigenTxt" IsReadOnly="True" FontFamily="monospace" />
+
+                        <TextBlock Classes="campo" Text="Cuenta de destino" />
+                        <CheckBox Name="ExternaChk" Content="Cuenta de otro banco" />
+                        <ComboBox Name="DestinoCombo" HorizontalAlignment="Stretch"
+                                  PlaceholderText="Elige una cuenta del banco…" />
+                        <TextBox Name="CccExternoTxt" IsVisible="False" MaxLength="20" FontFamily="monospace"
+                                 PlaceholderText="CCC de 20 dígitos" />
+
+                        <TextBlock Classes="campo" Text="Importe (€)" />
+                        <NumericUpDown Name="ImporteNum" Minimum="0" Increment="10" FormatString="N2" />
+
+                        <TextBlock Classes="campo" Text="Fecha" />
+                        <CalendarDatePicker Name="FechaPicker" HorizontalAlignment="Stretch" />
+
+                        <CheckBox Name="PeriodicaChk" Content="Transferencia periódica" Margin="0,6,0,6" />
+
+                        <Button Name="GuardarBtn" Content="Realizar transferencia" Classes="accent grande" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0" Name="NuevaBtn" Content="Nueva"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                            <Button Grid.Column="1" Name="EliminarBtn" Content="Anular" Classes="peligro" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

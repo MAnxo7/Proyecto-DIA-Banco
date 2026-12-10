@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:p="using:GestionBancaria"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
+        x:Class="PROYECTO.PrestamosCuentaWindow">
+    <DockPanel>
+
+        <!-- Resumen: cuenta y saldo -->
+        <Border DockPanel.Dock="Top" Classes="tarjeta" Margin="24,20,24,0" Padding="20,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Classes="campo" Text="Cuenta" Margin="0" />
+                    <TextBlock Name="CuentaTxt" FontFamily="monospace" FontSize="16" FontWeight="SemiBold" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                    <TextBlock Classes="campo" Text="Saldo disponible" Margin="0" HorizontalAlignment="Right" />
+                    <TextBlock Name="SaldoTxt" FontSize="24" FontWeight="Bold"
+                               Foreground="{StaticResource Primario}" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Barra de estado -->
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Borde}"
+                BorderThickness="0,1,0,0" Padding="24,8">
+            <TextBlock Name="EstadoTxt" TextWrapping="Wrap" FontSize="12" />
+        </Border>
+
+        <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
+
+            <!-- ============ Listado de préstamos de la cuenta ============ -->
+            <Border Grid.Column="0" Classes="tarjeta">
+                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
+                    <TextBlock Classes="seccion" Text="Préstamos de la cuenta" />
+                    <Grid Grid.Row="1" ColumnDefinitions="40,80,*,70,*,90" Margin="12,0">
+                        <TextBlock Grid.Column="0" Classes="columna" Text="ID" />
+                        <TextBlock Grid.Column="1" Classes="columna" Text="TIPO" />
+                        <TextBlock Grid.Column="2" Classes="columna" Text="PEDIDO" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="3" Classes="columna" Text="CUOTAS" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="4" Classes="columna" Text="CUOTA" HorizontalAlignment="Right" />
+                        <TextBlock Grid.Column="5" Classes="columna" Text="FECHA" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ListBox Grid.Row="2" Name="ListaPrestamos">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="p:Prestamo">
+                                <Grid ColumnDefinitions="40,80,*,70,*,90">
+                                    <TextBlock Grid.Column="0" Text="{Binding Id}" Classes="suave" />
+                                    <TextBlock Grid.Column="1" Text="{Binding NombreTipo}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding ImportePedido, StringFormat='{}{0:N2} €'}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="3" Text="{Binding NumCuotas}" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Cuota, StringFormat='{}{0:N2} €'}" HorizontalAlignment="Right" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Fecha, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                               Classes="suave" HorizontalAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- ============ Formulario: nuevo / modificar / cancelar ============ -->
+            <Border Grid.Column="1" Classes="tarjeta">
+                <ScrollViewer>
+                    <StackPanel Spacing="6">
+                        <TextBlock Name="ModoTxt" Classes="seccion" Text="Nuevo préstamo" Margin="0,0,0,6" />
+
+                        <TextBlock Classes="campo" Text="Tipo" />
+                        <ComboBox Name="TipoCombo" HorizontalAlignment="Stretch" />
+
+                        <TextBlock Classes="campo" Text="Importe pedido (€)" />
+                        <NumericUpDown Name="ImporteNum" Minimum="0" Increment="100" FormatString="N2" />
+
+                        <TextBlock Classes="campo" Name="CuotasLbl" Text="Nº de cuotas" />
+                        <NumericUpDown Name="CuotasNum" Minimum="12" Maximum="360" Increment="12" FormatString="F0" />
+
+                        <TextBlock Classes="campo" Text="Fecha" />
+                        <CalendarDatePicker Name="FechaPicker" HorizontalAlignment="Stretch" />
+
+                        <Border Background="#F3F6FD" CornerRadius="8" Padding="12" Margin="0,8">
+                            <TextBlock Name="ResumenTxt" TextWrapping="Wrap" LineHeight="20"
+                                       Text="Introduce importe y cuotas para ver la cuota." />
+                        </Border>
+
+                        <Button Name="GuardarBtn" Content="Conceder préstamo" Classes="accent grande" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0" Name="NuevoBtn" Content="Nuevo"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                            <Button Grid.Column="1" Name="EliminarBtn" Content="Cancelar préstamo" Classes="peligro" IsEnabled="False"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

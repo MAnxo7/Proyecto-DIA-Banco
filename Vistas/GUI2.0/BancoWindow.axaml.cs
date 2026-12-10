@@ -1,13 +1,13 @@
 using Avalonia.Controls;
-using Avalonia.Media;
-using Logica;
 
 namespace PROYECTO;
 
+// Ya no se usa: la aplicación arranca directamente en PrincipalWindow.
+// Se puede borrar junto con BancoWindow.axaml (git rm).
 public partial class BancoWindow : Window
 {
-
-    private Banco banco = Banco.getInstancia();
-
-    // Fila elegida en la lista, o null si no hay ninguna
+    public BancoWindow()
+    {
+        InitializeComponent();
+    }
 }

@@ -1,0 +1,111 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:m="using:Logica"
+        mc:Ignorable="d" d:DesignWidth="1150" d:DesignHeight="700"
+        x:Class="PROYECTO.PrincipalWindow"
+        Width="1150" Height="700" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Title="Banco">
+    <DockPanel>
+
+        <!-- Cabecera -->
+        <Border DockPanel.Dock="Top" Classes="cabecera">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Grid.Column="0" Name="InicioBtn" Classes="volver" Content="←  Inicio"
+                        IsVisible="False" VerticalAlignment="Center" Margin="0,0,18,0" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Name="TituloTxt" Classes="titulo" Text="Banco" />
+                    <TextBlock Name="SubtituloTxt" Text="Clientes, cuentas, transferencias y préstamos" Opacity="0.85" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Aquí se muestran las demás pantallas (transferencias, préstamos, gestión…) -->
+        <Panel>
+        <ContentControl Name="Contenido" IsVisible="False" />
+
+        <!-- ======================= Pantalla de inicio ======================= -->
+        <DockPanel Name="InicioPanel">
+
+        <!-- Barra de estado -->
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource Borde}"
+                BorderThickness="0,1,0,0" Padding="24,8">
+            <TextBlock Name="EstadoTxt" TextWrapping="Wrap" FontSize="12" />
+        </Border>
+
+        <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,*" RowSpacing="16" ColumnSpacing="16" Margin="24,20">
+
+            <!-- ======================= Clientes ======================= -->
+            <Border Grid.Row="0" Grid.Column="0" Classes="tarjeta">
+                <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="seccion" Text="Clientes" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Name="GestionarClientesBtn" Content="Gestionar clientes" />
+                    </Grid>
+                    <TextBox Grid.Row="1" Name="BuscarClienteTxt"
+                             PlaceholderText="Buscar por DNI, nombre, teléfono o email…" />
+                    <Grid Grid.Row="2" ColumnDefinitions="110,*" Margin="12,4,12,0">
+                        <TextBlock Grid.Column="0" Classes="columna" Text="DNI" />
+                        <TextBlock Grid.Column="1" Classes="columna" Text="NOMBRE" />
+                    </Grid>
+                    <ListBox Grid.Row="3" Name="ListaClientes">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:Cliente">
+                                <Grid ColumnDefinitions="110,*">
+                                    <TextBlock Grid.Column="0" Text="{Binding Dni}" FontFamily="monospace" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Email}" Classes="suave" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- ======================= Cuentas ======================= -->
+            <Border Grid.Row="0" Grid.Column="1" Classes="tarjeta">
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="10">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="seccion" Text="Cuentas" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Name="GestionarCuentasBtn" Content="Gestionar cuentas" />
+                    </Grid>
+                    <TextBlock Grid.Row="1" Name="ClienteSeleccionadoTxt" Classes="suave"
+                               Text="Selecciona un cliente para ver sus cuentas" />
+                    <Grid Grid.Row="2" ColumnDefinitions="*,90,120" Margin="12,4,12,0">
+                        <TextBlock Grid.Column="0" Classes="columna" Text="CCC" />
+                        <TextBlock Grid.Column="1" Classes="columna" Text="TIPO" />
+                        <TextBlock Grid.Column="2" Classes="columna" Text="SALDO" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ListBox Grid.Row="3" Name="ListaCuentas">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="m:Cuenta">
+                                <Grid ColumnDefinitions="*,90,120">
+                                    <TextBlock Grid.Column="0" Text="{Binding CCC}" FontFamily="monospace" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Tipo}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Saldo, StringFormat='{}{0:N2} €'}"
+                                               FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border Grid.Row="4" Name="DetalleCuentaPanel" IsVisible="False"
+                            Background="#F3F6FD" CornerRadius="8" Padding="12">
+                        <TextBlock Name="DetalleCuentaTxt" TextWrapping="Wrap" LineHeight="20" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ======== Operaciones de la cuenta seleccionada ======== -->
+            <Button Grid.Row="1" Grid.Column="0" Name="TransferenciasBtn" Classes="grande accent"
+                    Content="Transferencias" IsEnabled="False" />
+            <Button Grid.Row="1" Grid.Column="1" Name="PrestamosBtn" Classes="grande accent"
+                    Content="Préstamos" IsEnabled="False" />
+        </Grid>
+        </DockPanel>
+        </Panel>
+    </DockPanel>
+</Window>

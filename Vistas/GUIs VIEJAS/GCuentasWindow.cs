@@ -8,14 +8,13 @@ using Logica;
 
 namespace PROYECTO;
 
-public partial class GCuentasWindow : Window
+public partial class GCuentasWindow : UserControl
 {
     private readonly GestionCuentas gestor;
     private ListBox tablaCuentas;
     private ListBox tablaMovimientos;
 
     private TextBox buscarCuenta;
-    private TextBox rutaXml;
     private TextBox cccNuevo;
     private TextBox interesNuevo;
     private TextBox titularEditar;
@@ -28,6 +27,23 @@ public partial class GCuentasWindow : Window
     private Label estado;
     private Label detalleCuenta;
 
+    // Si no es null, solo se muestran las cuentas de este titular
+    private string? dniFiltro;
+
+    // Abre la ventana mostrando solo las cuentas de un cliente
+    public GCuentasWindow(string dni, string? cccSeleccionado = null) : this()
+    {
+        dniFiltro = dni;
+        titularesNuevos.Text = dni;   // para crearle una cuenta nueva directamente
+
+        ActualizarTabla();
+        if (cccSeleccionado != null)
+        {
+            tablaCuentas.SelectedItem = (tablaCuentas.ItemsSource as List<Cuenta>)?
+                .FirstOrDefault(c => c.CCC == cccSeleccionado);
+        }
+    }
+
     public GCuentasWindow()
     {
         AvaloniaXamlLoader.Load(this);
@@ -39,7 +55,6 @@ public partial class GCuentasWindow : Window
         tablaMovimientos = this.FindControl<ListBox>("TablaMovimientos")!;
 
         buscarCuenta = this.FindControl<TextBox>("BuscarCuenta")!;
-        rutaXml = this.FindControl<TextBox>("RutaXml")!;
         cccNuevo = this.FindControl<TextBox>("CccNuevo")!;
         titularesNuevos = this.FindControl<TextBox>("TitularesNuevos")!;
         interesNuevo = this.FindControl<TextBox>("InteresNuevo")!;
@@ -81,12 +96,6 @@ public partial class GCuentasWindow : Window
         this.FindControl<Button>("BtAplicarIntereses")!.Click +=
             (s, e) => Ejecutar(AplicarIntereses);
 
-        this.FindControl<Button>("BtGuardar")!.Click +=
-            (s, e) => Ejecutar(GuardarXml);
-
-        this.FindControl<Button>("BtCargar")!.Click +=
-            (s, e) => Ejecutar(CargarXml);
-
         ActualizarTabla();
     }
 
@@ -96,6 +105,7 @@ public partial class GCuentasWindow : Window
         try
         {
             accion();
+            Banco.getInstancia().Autoguardar();
             ActualizarTabla();
         }
         catch (Exception ex)
@@ -113,6 +123,7 @@ public partial class GCuentasWindow : Window
         string filtro = buscarCuenta.Text?.Trim() ?? "";
 
         List<Cuenta> cuentas = gestor.ObtenerTodas()
+            .Where(c => dniFiltro == null || c.Titulares.Contains(dniFiltro))
             .Where(c => c.CCC.Contains(filtro))
             .OrderBy(c => c.CCC)
             .ToList();
@@ -347,38 +358,5 @@ public partial class GCuentasWindow : Window
         estado.Content =
             "Intereses aplicados: " +
             intereses.ToString("N2") + " €";
-    }
-
-    // Guardar cuentas en xml
-    private void GuardarXml()
-    {
-        string ruta = rutaXml.Text?.Trim() ?? "";
-
-        if (string.IsNullOrWhiteSpace(ruta))
-        {
-            throw new ArgumentException(
-                "Debes indicar la ruta del archivo XML");
-        }
-
-        PersistenciaCuentasXml.Guardar(gestor, ruta);
-
-        estado.Content = "Cuentas guardadas correctamente en " + ruta;
-    }
-
-
-    // Recuperar cuentas en xml
-    private void CargarXml()
-    {
-        string ruta = rutaXml.Text?.Trim() ?? "";
-
-        if (string.IsNullOrWhiteSpace(ruta))
-        {
-            throw new ArgumentException(
-                "Debes indicar la ruta del archivo XML");
-        }
-
-        PersistenciaCuentasXml.Cargar(gestor, ruta);
-
-        estado.Content = "Cuentas recuperadas correctamente";
     }
 }
