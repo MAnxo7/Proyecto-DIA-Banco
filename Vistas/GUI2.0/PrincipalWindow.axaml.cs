@@ -6,11 +6,8 @@ using Logica;
 
 namespace PROYECTO;
 
-/// <summary>
-/// Ventana principal: clientes a la izquierda, cuentas del cliente a la derecha
-/// y, con una cuenta elegida, acceso a sus transferencias y préstamos.
-/// Los datos se cargan al arrancar y se guardan solos (banco.xml).
-/// </summary>
+// Ventana principal. A la izquierda los clientes, a la derecha sus cuentas,
+// y con una cuenta elegida se puede ir a sus transferencias o préstamos.
 public partial class PrincipalWindow : Window
 {
     private readonly Banco banco = Banco.getInstancia();
@@ -38,7 +35,7 @@ public partial class PrincipalWindow : Window
                 Navegar("Préstamos", $"Cuenta {c.CCC}", new PrestamosCuentaWindow(c.CCC));
         };
         GestionarClientesBtn.Click += (_, _) =>
-            Navegar("Gestión de clientes", "Altas, bajas y modificaciones", new ClientesWindow(banco.gestionBancaria));
+            Navegar("Gestión de clientes", "Altas, bajas y modificaciones", new ClientesWindow(banco.gestionClientes));
         GestionarCuentasBtn.Click += (_, _) =>
         {
             if (ClienteSeleccionado is Cliente c)
@@ -47,7 +44,10 @@ public partial class PrincipalWindow : Window
                 Navegar("Cuentas", "Todas las cuentas del banco", new GCuentasWindow());
         };
 
-        // Volver al inicio en cualquier momento: botón o tecla Esc
+        GuardarBtn.Click += (_, _) => Guardar();
+        CargarBtn.Click += (_, _) => Cargar();
+
+        // Se vuelve al inicio con el botón o con Esc
         InicioBtn.Click += (_, _) => VolverAInicio();
         KeyDown += (_, e) =>
         {
@@ -58,12 +58,46 @@ public partial class PrincipalWindow : Window
             }
         };
 
-        // Los datos ya se cargaron al arrancar la aplicación
         RefrescarClientes();
-        Estado(banco.Estado, error: banco.Estado.StartsWith("Error"));
+        Estado($"Pulsa Cargar para abrir {Banco.ArchivoBanco}.");
     }
 
-    // ---------------------------- Navegación ----------------------------
+    // --- Guardar y cargar ---
+
+    private void Guardar()
+    {
+        try
+        {
+            banco.Guardar();
+            Estado($"Guardado en {Banco.ArchivoBanco}.");
+        }
+        catch (Exception ex)
+        {
+            Estado($"Error al guardar: {ex.Message}", error: true);
+        }
+    }
+
+    private void Cargar()
+    {
+        try
+        {
+            if (!banco.Cargar())
+            {
+                Estado($"No existe {Banco.ArchivoBanco}.", error: true);
+                return;
+            }
+            RefrescarClientes();
+            Estado($"Cargado {Banco.ArchivoBanco}: {banco.gestionClientes.Count} cliente(s), " +
+                   $"{banco.gestionCuentas.ObtenerTodas().Count} cuenta(s).");
+        }
+        catch (Exception ex)
+        {
+            RefrescarClientes();   // por si se ha quedado a medias
+            Estado($"Error al cargar: {ex.Message}", error: true);
+        }
+    }
+
+    // --- Navegación ---
 
     private void Navegar(string titulo, string subtitulo, Control pantalla)
     {
@@ -73,6 +107,7 @@ public partial class PrincipalWindow : Window
         Contenido.IsVisible = true;
         InicioPanel.IsVisible = false;
         InicioBtn.IsVisible = true;
+        ArchivoPanel.IsVisible = false;
     }
 
     private void VolverAInicio()
@@ -81,19 +116,20 @@ public partial class PrincipalWindow : Window
         Contenido.IsVisible = false;
         InicioPanel.IsVisible = true;
         InicioBtn.IsVisible = false;
+        ArchivoPanel.IsVisible = true;
         TituloTxt.Text = "Banco";
         SubtituloTxt.Text = "Clientes, cuentas, transferencias y préstamos";
         RefrescarClientes();   // por si han cambiado saldos, clientes o cuentas
     }
 
-    // ---------------------------- Listas ----------------------------
+    // --- Listas ---
 
     private void RefrescarClientes()
     {
         var actual = ClienteSeleccionado;
-        ListaClientes.ItemsSource = banco.gestionBancaria.Filtrar(BuscarClienteTxt.Text ?? "").ToList();
-        if (actual != null && banco.gestionBancaria.Existe(actual.Dni))
-            ListaClientes.SelectedItem = banco.gestionBancaria.Buscar(actual.Dni);
+        ListaClientes.ItemsSource = banco.gestionClientes.Filtrar(BuscarClienteTxt.Text ?? "").ToList();
+        if (actual != null && banco.gestionClientes.Existe(actual.Dni))
+            ListaClientes.SelectedItem = banco.gestionClientes.Buscar(actual.Dni);
         RefrescarCuentas();
     }
 
@@ -136,7 +172,7 @@ public partial class PrincipalWindow : Window
         int nPrest = banco.gestionPrestamos.BuscaPorCuenta(cuenta.CCC).Count;
 
         var titulares = cuenta.Titulares
-            .Select(dni => banco.gestionBancaria.Buscar(dni)?.Nombre ?? dni);
+            .Select(dni => banco.gestionClientes.Buscar(dni)?.Nombre ?? dni);
 
         DetalleCuentaTxt.Text =
             $"Titulares: {string.Join(", ", titulares)}\n" +

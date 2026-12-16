@@ -137,8 +137,8 @@ public class GestionCuentas
         cuenta.Retirar(importe);
     }
 
-    // Para deshacer operaciones (anular transferencias o préstamos):
-    // retira aunque el tipo de cuenta no permita retiradas normales.
+    // Para deshacer (anular una transferencia o un préstamo). Retira
+    // aunque la cuenta no permita retiradas normales.
     internal void RetirarPorAnulacion(string ccc, decimal importe)
     {
         Cuenta cuenta = ObtenerCuenta(ccc);

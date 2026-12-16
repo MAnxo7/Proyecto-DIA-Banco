@@ -105,7 +105,6 @@ public partial class GCuentasWindow : UserControl
         try
         {
             accion();
-            Banco.getInstancia().Autoguardar();
             ActualizarTabla();
         }
         catch (Exception ex)

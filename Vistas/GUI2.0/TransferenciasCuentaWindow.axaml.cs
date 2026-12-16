@@ -7,10 +7,10 @@ using Logica;
 
 namespace PROYECTO;
 
-/// <summary>Transferencias de una cuenta (como origen o como destino).</summary>
+// Pantalla de las transferencias de una cuenta, las que envía y las que recibe
 public partial class TransferenciasCuentaWindow : UserControl
 {
-    // Elemento del desplegable de destino: "CCC — Nombre del titular"
+    // Cada opción del desplegable de destino: el CCC y el nombre de los titulares
     private sealed record OpcionDestino(string Ccc, string Texto)
     {
         public override string ToString() => Texto;
@@ -23,7 +23,7 @@ public partial class TransferenciasCuentaWindow : UserControl
     private Transferencia? Seleccionada => ListaTransferencias.SelectedItem as Transferencia;
     private bool EsExterna => ExternaChk.IsChecked == true;
 
-    // Constructor vacío solo para el diseñador de Avalonia
+    // Este constructor solo lo usa el diseñador de Avalonia
     public TransferenciasCuentaWindow() : this("") { }
 
     public TransferenciasCuentaWindow(string ccc)
@@ -44,7 +44,7 @@ public partial class TransferenciasCuentaWindow : UserControl
         QuitarSeleccion();
     }
 
-    // Todas las cuentas del banco menos la propia, con el nombre de sus titulares
+    // Todas las cuentas del banco menos esta
     private void CargarDestinos()
     {
         destinos = banco.gestionCuentas.ObtenerTodas()
@@ -56,9 +56,9 @@ public partial class TransferenciasCuentaWindow : UserControl
     }
 
     private string NombresTitulares(Cuenta c) =>
-        string.Join(", ", c.Titulares.Select(dni => banco.gestionBancaria.Buscar(dni)?.Nombre ?? dni));
+        string.Join(", ", c.Titulares.Select(dni => banco.gestionClientes.Buscar(dni)?.Nombre ?? dni));
 
-    // Con "otro banco" se escribe el CCC a mano; si no, se elige de la lista
+    // Si es de otro banco el CCC se escribe a mano, si no se elige de la lista
     private void ActualizarTipoDestino()
     {
         DestinoCombo.IsVisible = !EsExterna;

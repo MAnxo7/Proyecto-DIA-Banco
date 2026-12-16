@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
-using GestionBancaria;
 
 namespace Logica;
 
@@ -11,7 +10,7 @@ public class Banco
 {
     private static Banco? Instancia = null;
 
-    public GestionClientes gestionBancaria { get; }
+    public GestionClientes gestionClientes { get; }
     public GestionCuentas gestionCuentas { get; }
     public GestionPrestamos gestionPrestamos { get; }
     public GestionTransferencias gestionTransferencias { get; }
@@ -20,10 +19,10 @@ public class Banco
 
     private Banco()
     {
-        gestionBancaria = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
+        gestionClientes = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
 
         gestionCuentas = new(
-            dni => gestionBancaria.Existe(dni),
+            dni => gestionClientes.Existe(dni),
             TieneProductosAsociados
         );
 
@@ -43,79 +42,29 @@ public class Banco
         return Instancia;
     }
 
-    // =====================================================================
-    // Persistencia: todo el banco en un único XML (banco.xml)
-    //   <banco>
-    //     <clientes>…</clientes>  <Cuentas>…</Cuentas>
-    //     <prestamos>…</prestamos>  <gestor_transferencias>…</gestor_transferencias>
-    //   </banco>
-    // Cada módulo sigue usando su propio formato; Banco solo los junta.
-    // =====================================================================
+    // --- Guardar y cargar ---
+    // Se guarda y se carga a mano con los botones de la pantalla principal.
+    // El banco empieza vacío hasta que se pulsa Cargar.
+    // Todo va en banco.xml: cada gestor guarda su parte con su propio formato
+    // y aquí solo las juntamos.
 
     public const string ArchivoBanco = "banco.xml";
-
-    /// <summary>Resultado de la carga inicial o del último guardado fallido (para mostrarlo en la UI).</summary>
-    public string Estado { get; private set; } = "";
-
-    // Mientras se generan los datos de ejemplo no se guarda tras cada operación
-    private bool guardadoPausado = false;
-
-    /// <summary>
-    /// Se llama al arrancar la aplicación: carga banco.xml y, si aún no existe,
-    /// importa los XML sueltos antiguos (clientes.xml, cuentas.xml…).
-    /// </summary>
-    public void Iniciar()
-    {
-        try
-        {
-            bool cargado = Cargar();
-
-            // Datos de ejemplo: añade los que falten (sin guardar tras cada operación)
-            guardadoPausado = true;
-            int anadidos;
-            try { anadidos = DatosEjemplo.Asegurar(this); }
-            finally { guardadoPausado = false; }
-            if (anadidos > 0) Guardar();
-
-            Estado = (cargado ? $"Cargado {ArchivoBanco}" : $"Creado {ArchivoBanco}") +
-                     $": {gestionBancaria.Count} cliente(s), {gestionCuentas.ObtenerTodas().Count} cuenta(s)" +
-                     (anadidos > 0 ? $" ({anadidos} clientes de ejemplo anadidos)." : ".");
-        }
-        catch (Exception ex)
-        {
-            Estado = $"Error al cargar {ArchivoBanco}: {ex.Message}";
-        }
-    }
-
-    /// <summary>Guarda sin lanzar excepciones (se llama tras cada cambio y al salir).</summary>
-    public void Autoguardar()
-    {
-        if (guardadoPausado) return;
-        try
-        {
-            Guardar();
-        }
-        catch (Exception ex)
-        {
-            Estado = $"Error al guardar {ArchivoBanco}: {ex.Message}";
-        }
-    }
 
     public void Guardar(string ruta = ArchivoBanco)
     {
         var raiz = new XElement("banco",
-            SeccionDe(f => gestionBancaria.Guardar(f)),
+            SeccionDe(f => gestionClientes.Guardar(f)),
             SeccionDe(f => PersistenciaCuentasXml.Guardar(gestionCuentas, f)),
             SeccionDe(f => gestionPrestamos.Guarda(f)),
             SeccionDe(f => gestionTransferencias.GuardarEnXML(f)));
 
-        // Se escribe primero en un temporal para no dejar banco.xml a medias si algo falla
+        // Primero a un archivo temporal, así si falla no se queda banco.xml a medias
         string tmp = ruta + ".tmp";
         raiz.Save(tmp);
         File.Move(tmp, ruta, overwrite: true);
     }
 
-    /// <summary>Carga banco.xml. Si no existe no hace nada y devuelve false.</summary>
+    // Sustituye lo que haya en memoria. Devuelve false si banco.xml no existe
     public bool Cargar(string ruta = ArchivoBanco)
     {
         if (!File.Exists(ruta)) return false;
@@ -124,15 +73,19 @@ public class Banco
         if (raiz.Name != "banco")
             throw new FormatException($"{ruta} no es un archivo del banco");
 
-        // Orden importante: las cuentas necesitan los clientes, y préstamos/transferencias las cuentas
-        CargarSeccion(raiz, "clientes", f => gestionBancaria.Cargar(f));
-        CargarSeccion(raiz, "Cuentas", f => PersistenciaCuentasXml.Cargar(gestionCuentas, f));
+        // El orden importa. Los clientes primero, porque las cuentas los necesitan.
+        // Las cuentas al final, porque al cargarlas se comprueba que no se quede ningún
+        // préstamo sin su cuenta, y eso hay que mirarlo con los préstamos del archivo
+        // y no con los que había antes en memoria.
+        CargarSeccion(raiz, "clientes", f => gestionClientes.Cargar(f));
         CargarSeccion(raiz, "prestamos", f => gestionPrestamos.Recupera(f));
         CargarSeccion(raiz, "gestor_transferencias", f => gestionTransferencias.Recuperar(f));
+        CargarSeccion(raiz, "Cuentas", f => PersistenciaCuentasXml.Cargar(gestionCuentas, f));
         return true;
     }
 
-    // Guarda un módulo con su propio método en un temporal y devuelve su XML
+    // Cada gestor solo sabe guardar en un archivo, así que lo guardamos
+    // en uno temporal y lo volvemos a leer
     private static XElement SeccionDe(Action<string> guardar)
     {
         string tmp = Path.GetTempFileName();
@@ -147,7 +100,7 @@ public class Banco
         }
     }
 
-    // Escribe una sección en un temporal y se la pasa al cargador del módulo
+    // Lo mismo al revés: escribimos su sección en un temporal para que la cargue el gestor
     private static void CargarSeccion(XElement raiz, string nombre, Action<string> cargar)
     {
         XElement? seccion = raiz.Element(nombre);
@@ -165,24 +118,22 @@ public class Banco
         }
     }
 
-    // Solo los préstamos impiden cerrar una cuenta: son una deuda pendiente.
-    // Las transferencias son historial y se conservan aunque la cuenta se cierre.
+    // Una cuenta con préstamos no se puede cerrar porque queda deuda.
+    // Las transferencias no cuentan, se quedan como historial.
     private bool TieneProductosAsociados(string ccc)
     {
         return gestionPrestamos.BuscaPorCuenta(ccc).Count > 0;
     }
 
-    // =====================================================================
-    // Operaciones que mueven dinero entre módulos.
-    // La interfaz debe usar ESTOS métodos (no los de cada gestor por separado)
-    // para que el saldo de las cuentas cambie.
-    // =====================================================================
+    // --- Operaciones que mueven dinero ---
+    // Las pantallas tienen que usar estos métodos y no los de cada gestor,
+    // porque si no el saldo de las cuentas no cambia.
+    // Para no dejar nada a medias primero comprobamos todo, luego hacemos
+    // lo único que puede fallar y al final el resto.
 
-    // ---------------------------- Transferencias ----------------------------
-    // El destino puede ser una cuenta de este banco o de otro banco (externa):
-    // si es externa el dinero sale del origen y no entra en ninguna cuenta nuestra.
+    // --- Transferencias ---
+    // Si el destino es de otro banco, el dinero sale del origen y no entra en ninguna cuenta nuestra
 
-    /// <summary>Crea la transferencia y mueve el dinero.</summary>
     public void RealizarTransferencia(string origen, string destino, decimal importe,
                                       DateTime fecha, bool periodica = false,
                                       bool destinoExterno = false)
@@ -191,38 +142,20 @@ public class Banco
             throw new ArgumentException("La cuenta de origen no existe");
         ValidarDestino(origen, destino, destinoExterno);
 
-        Aplicar(origen, destino, importe);                 // falla si no hay saldo
-        try
-        {
-            gestionTransferencias.CrearTransferencia(origen, destino, importe, fecha, periodica, destinoExterno);
-        }
-        catch
-        {
-            Revertir(origen, destino, importe);
-            throw;
-        }
-        Autoguardar();
+        Aplicar(origen, destino, importe);   // falla si no hay saldo o la cuenta no permite retiradas
+        gestionTransferencias.CrearTransferencia(origen, destino, importe, fecha, periodica, destinoExterno);
     }
 
-    /// <summary>Elimina la transferencia devolviendo el dinero al origen.</summary>
+    // Borra la transferencia y devuelve el dinero al origen
     public void AnularTransferencia(int id)
     {
         Transferencia t = gestionTransferencias.GetTransferencia(id);
 
-        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);  // falla si el destino ya no tiene ese saldo
-        try
-        {
-            gestionTransferencias.EliminarTransferencia(id);
-        }
-        catch
-        {
-            ReaplicarSinRestricciones(t.CCC_Origen, t.CCC_Destino, t.Importe);
-            throw;
-        }
-        Autoguardar();
+        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // falla si el destino ya no tiene ese dinero
+        gestionTransferencias.EliminarTransferencia(id);
     }
 
-    /// <summary>Modifica destino, importe, fecha o tipo, recolocando el dinero.</summary>
+    // Deshace la transferencia antigua y aplica la nueva
     public void ModificarTransferencia(int id, string destino, decimal importe,
                                        DateTime fecha, bool periodica,
                                        bool destinoExterno = false)
@@ -230,29 +163,19 @@ public class Banco
         Transferencia t = gestionTransferencias.GetTransferencia(id);
         ValidarDestino(t.CCC_Origen, destino, destinoExterno);
 
-        // 1. Deshacemos la antigua
-        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);
-        try
-        {
-            // 2. Aplicamos la nueva
-            Aplicar(t.CCC_Origen, destino, importe);
-            try
-            {
-                gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
-            }
-            catch
-            {
-                Revertir(t.CCC_Origen, destino, importe);
-                throw;
-            }
-        }
-        catch
-        {
-            // 3. Si algo falla, la antigua queda como estaba
-            ReaplicarSinRestricciones(t.CCC_Origen, t.CCC_Destino, t.Importe);
-            throw;
-        }
-        Autoguardar();
+        // Al deshacer la antigua el origen recupera su importe, así que tiene
+        // saldo + importe antiguo. El tipo no hace falta mirarlo: si la transferencia
+        // existe es que el origen es corriente, y una cuenta no cambia de tipo.
+        if (!existeCuenta(t.CCC_Origen))
+            throw new InvalidOperationException("La cuenta de origen ya no existe");
+        if (importe <= 0)
+            throw new ArgumentException("El importe debe ser positivo");
+        if (importe > gestionCuentas.ConsultarSaldo(t.CCC_Origen) + t.Importe)
+            throw new InvalidOperationException("Saldo insuficiente");
+
+        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // falla si el destino ya no tiene ese dinero
+        Aplicar(t.CCC_Origen, destino, importe);             // esto ya no falla, lo hemos comprobado arriba
+        gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
     }
 
     private void ValidarDestino(string origen, string destino, bool externo)
@@ -275,23 +198,17 @@ public class Banco
         }
     }
 
-    // Sale del origen (respetando sus reglas) y entra en el destino si es de este banco
+    // Saca el dinero del origen y lo mete en el destino si es de este banco.
+    // Solo puede fallar la retirada, y como va primero no deja nada a medias.
     private void Aplicar(string origen, string destino, decimal importe)
     {
         gestionCuentas.Retirar(origen, importe);
-        if (!existeCuenta(destino)) return;
-        try
-        {
+        if (existeCuenta(destino))
             gestionCuentas.Depositar(destino, importe);
-        }
-        catch
-        {
-            gestionCuentas.Depositar(origen, importe);
-            throw;
-        }
     }
 
-    // Deshace Aplicar: lo que entró en el destino (si es nuestro) vuelve al origen
+    // Lo contrario de Aplicar: el dinero vuelve del destino al origen.
+    // Igual que antes, solo puede fallar la retirada y va primero.
     private void Revertir(string origen, string destino, decimal importe)
     {
         if (existeCuenta(destino))
@@ -300,36 +217,18 @@ public class Banco
             gestionCuentas.Depositar(origen, importe);
     }
 
-    // Vuelve a dejar una transferencia aplicada tras un fallo (sin reglas de tipo de cuenta)
-    private void ReaplicarSinRestricciones(string origen, string destino, decimal importe)
-    {
-        if (existeCuenta(origen))
-            gestionCuentas.RetirarPorAnulacion(origen, importe);
-        if (existeCuenta(destino))
-            gestionCuentas.Depositar(destino, importe);
-    }
+    // --- Préstamos ---
 
-    // ------------------------------- Préstamos -------------------------------
-
-    /// <summary>Da de alta el préstamo e ingresa el importe pedido en la cuenta.</summary>
+    // Da de alta el préstamo y mete el dinero en la cuenta
     public Prestamo ConcederPrestamo(TipoPrestamo tipo, string ccc, decimal importe,
                                      int cuotas, DateTime fecha)
     {
-        Prestamo p = gestionPrestamos.Alta(tipo, ccc, importe, cuotas, fecha);
-        try
-        {
-            gestionCuentas.Depositar(ccc, importe);
-        }
-        catch
-        {
-            gestionPrestamos.Baja(p.Id);
-            throw;
-        }
-        Autoguardar();
+        Prestamo p = gestionPrestamos.Alta(tipo, ccc, importe, cuotas, fecha);   // aquí se valida todo (cuenta, importe y cuotas)
+        gestionCuentas.Depositar(ccc, importe);
         return p;
     }
 
-    /// <summary>Modifica el préstamo y ajusta el saldo con la diferencia de importe.</summary>
+    // Si cambia el importe, se ingresa o se retira la diferencia
     public void ModificarPrestamo(int id, decimal importe, int cuotas, DateTime fecha)
     {
         Prestamo p = gestionPrestamos.BuscaPorId(id)
@@ -337,27 +236,20 @@ public class Banco
 
         decimal diferencia = importe - p.ImportePedido;
 
-        // Si se reduce, primero retiramos lo que sobra (falla si no hay saldo)
+        // si baja el importe hay que retirar la diferencia, así que miramos antes si hay saldo
+        if (diferencia < 0 && gestionCuentas.ConsultarSaldo(p.Ccc) < -diferencia)
+            throw new InvalidOperationException("Saldo insuficiente");
+
+        gestionPrestamos.Modifica(id, p.Ccc, importe, cuotas, fecha);   // aquí se validan el importe y las cuotas
+
         if (diferencia < 0)
             gestionCuentas.RetirarPorAnulacion(p.Ccc, -diferencia);
-
-        try
-        {
-            gestionPrestamos.Modifica(id, p.Ccc, importe, cuotas, fecha);
-        }
-        catch
-        {
-            if (diferencia < 0) gestionCuentas.Depositar(p.Ccc, -diferencia);
-            throw;
-        }
-
-        if (diferencia > 0)
+        else if (diferencia > 0)
             gestionCuentas.Depositar(p.Ccc, diferencia);
 
-        Autoguardar();
     }
 
-    /// <summary>Cancela el préstamo: se retira de la cuenta el importe que se ingresó.</summary>
+    // Al cancelar se retira de la cuenta lo que se ingresó
     public void CancelarPrestamo(int id)
     {
         Prestamo p = gestionPrestamos.BuscaPorId(id)
@@ -367,102 +259,5 @@ public class Banco
             gestionCuentas.RetirarPorAnulacion(p.Ccc, p.ImportePedido);   // falla si no hay saldo
 
         gestionPrestamos.Baja(id);
-        Autoguardar();
     }
-
-    // ------------------------------ Baja de clientes ------------------------------
-    //  · Cuentas compartidas: solo se quita al cliente como titular.
-    //  · Cuentas donde es el único titular: se cierran. Su saldo se transfiere
-    //    a la cuenta indicada y no pueden tener préstamos pendientes.
-    //  · Las transferencias no se borran nunca (son historial).
-
-    /// <summary>Qué pasaría si se da de baja al cliente (para enseñarlo antes de confirmar).</summary>
-    public ResumenBaja PrepararBaja(string dni)
-    {
-        Cliente cliente = gestionBancaria.Buscar(dni)
-            ?? throw new ArgumentException($"No existe ningún cliente con DNI {dni}");
-
-        var cuentas = gestionCuentas.BuscarPorTitular(cliente.Dni);
-        var propias = cuentas.Where(c => c.Titulares.Count == 1).ToList();
-
-        return new ResumenBaja(
-            cliente,
-            Compartidas: cuentas.Where(c => c.Titulares.Count > 1).ToList(),
-            Propias: propias,
-            ConPrestamos: propias.Where(c => gestionPrestamos.BuscaPorCuenta(c.CCC).Count > 0).ToList());
-    }
-
-    /// <summary>
-    /// Da de baja al cliente. Si sus cuentas tienen saldo hay que indicar a qué cuenta
-    /// se transfiere (de este banco o de otro). O se hace todo o no se hace nada.
-    /// </summary>
-    public void DarDeBajaCliente(string dni, string? cccDestino = null, bool destinoExterno = false)
-    {
-        ResumenBaja r = PrepararBaja(dni);
-
-        // ---------- 1. Validar todo antes de tocar nada ----------
-        if (r.ConPrestamos.Count > 0)
-            throw new InvalidOperationException(
-                "No se puede dar de baja: tiene préstamos pendientes en " +
-                string.Join(", ", r.ConPrestamos.Select(c => c.CCC)));
-
-        cccDestino = cccDestino?.Trim();
-        if (r.SaldoACerrar > 0)
-        {
-            if (string.IsNullOrEmpty(cccDestino))
-                throw new ArgumentException("Indica la cuenta a la que transferir el saldo");
-            if (r.Propias.Any(c => c.CCC == cccDestino))
-                throw new ArgumentException("La cuenta de destino es una de las que se van a cerrar");
-            if (destinoExterno)
-            {
-                if (cccDestino.Length != 20 || !cccDestino.All(char.IsDigit))
-                    throw new ArgumentException("El CCC de destino debe tener 20 dígitos");
-                if (existeCuenta(cccDestino))
-                    throw new ArgumentException("Esa cuenta es de este banco: desmarca \"Cuenta de otro banco\"");
-            }
-            else if (!existeCuenta(cccDestino))
-            {
-                throw new ArgumentException("La cuenta de destino no existe");
-            }
-        }
-
-        // ---------- 2. Ejecutar ----------
-        try
-        {
-            foreach (Cuenta cuenta in r.Propias)
-            {
-                decimal saldo = cuenta.Saldo;
-                if (saldo > 0)
-                {
-                    // Se liquida aunque el tipo de cuenta no permita retiradas normales
-                    gestionCuentas.RetirarPorAnulacion(cuenta.CCC, saldo);
-                    if (!destinoExterno) gestionCuentas.Depositar(cccDestino!, saldo);
-                    gestionTransferencias.CrearTransferencia(cuenta.CCC, cccDestino!, saldo,
-                                                             DateTime.Today, false, destinoExterno);
-                }
-                gestionCuentas.EliminarCuenta(cuenta.CCC);
-            }
-
-            foreach (Cuenta cuenta in r.Compartidas)
-                gestionCuentas.EliminarTitular(cuenta.CCC, r.Cliente.Dni);
-
-            gestionBancaria.Baja(r.Cliente.Dni);
-        }
-        catch
-        {
-            // Si algo falla a medias, se recupera el último estado guardado (antes de la baja)
-            Cargar();
-            throw;
-        }
-
-        Autoguardar();
-    }
-}
-
-/// <summary>Resumen de lo que implica dar de baja a un cliente.</summary>
-public record ResumenBaja(Cliente Cliente, List<Cuenta> Compartidas, List<Cuenta> Propias, List<Cuenta> ConPrestamos)
-{
-    public decimal SaldoACerrar => Propias.Sum(c => c.Saldo);
-    public bool SePuede => ConPrestamos.Count == 0;
-    public bool NecesitaDestino => SaldoACerrar > 0;
 }

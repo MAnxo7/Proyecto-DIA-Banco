@@ -2,12 +2,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:p="using:GestionBancaria"
+        xmlns:p="using:Logica"
         mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="650"
         x:Class="PROYECTO.PrestamosCuentaWindow">
     <DockPanel>
 
-        <!-- Resumen: cuenta y saldo -->
+        <!-- Cuenta y saldo -->
         <Border DockPanel.Dock="Top" Classes="tarjeta" Margin="24,20,24,0" Padding="20,12">
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel VerticalAlignment="Center">
@@ -30,7 +30,7 @@
 
         <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
 
-            <!-- ============ Listado de préstamos de la cuenta ============ -->
+            <!-- Lista de préstamos de la cuenta -->
             <Border Grid.Column="0" Classes="tarjeta">
                 <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
                     <TextBlock Classes="seccion" Text="Préstamos de la cuenta" />
@@ -61,7 +61,7 @@
                 </Grid>
             </Border>
 
-            <!-- ============ Formulario: nuevo / modificar / cancelar ============ -->
+            <!-- Formulario para crear, modificar o cancelar -->
             <Border Grid.Column="1" Classes="tarjeta">
                 <ScrollViewer>
                     <StackPanel Spacing="6">

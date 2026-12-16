@@ -15,7 +15,7 @@
 
         <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
 
-            <!-- ======================= Listado ======================= -->
+            <!-- Lista de clientes -->
             <Border Grid.Column="0" Classes="tarjeta">
                 <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
                     <Grid ColumnDefinitions="*,Auto">
@@ -44,7 +44,7 @@
                 </Grid>
             </Border>
 
-            <!-- ======================= Formulario ======================= -->
+            <!-- Formulario -->
             <Border Grid.Column="1" Classes="tarjeta">
                 <ScrollViewer>
                     <StackPanel Spacing="6">
@@ -72,32 +72,6 @@
                             <Button Grid.Column="1" Name="EliminarBtn" Content="Dar de baja" Classes="peligro" IsEnabled="False"
                                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
                         </Grid>
-
-                        <!-- ============ Panel de baja (resumen + confirmación) ============ -->
-                        <Border Name="BajaPanel" IsVisible="False" Margin="0,12,0,0" Padding="14" CornerRadius="10"
-                                Background="#FFF5F5" BorderBrush="#F3C1C1" BorderThickness="1">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="Dar de baja al cliente" FontWeight="Bold" Foreground="#C62828" />
-                                <TextBlock Name="ResumenBajaTxt" TextWrapping="Wrap" LineHeight="20" />
-
-                                <StackPanel Name="DestinoBajaPanel" Spacing="6">
-                                    <TextBlock Classes="campo" Text="¿A qué cuenta se transfiere el saldo?" />
-                                    <CheckBox Name="ExternaBajaChk" Content="Cuenta de otro banco" />
-                                    <ComboBox Name="DestinoBajaCombo" HorizontalAlignment="Stretch"
-                                              PlaceholderText="Elige una cuenta del banco…" />
-                                    <TextBox Name="CccExternoBajaTxt" IsVisible="False" MaxLength="20"
-                                             FontFamily="monospace" PlaceholderText="CCC de 20 dígitos" />
-                                </StackPanel>
-
-                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,4,0,0">
-                                    <Button Grid.Column="0" Name="CancelarBajaBtn" Content="No, volver"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-                                    <Button Grid.Column="1" Name="ConfirmarBajaBtn" Content="Confirmar baja"
-                                            Background="#C62828" Foreground="White"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-                                </Grid>
-                            </StackPanel>
-                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
