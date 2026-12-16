@@ -8,7 +8,7 @@ using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace GestionBancaria;
+namespace Logica;
 
 // --- Préstamos ---
 // Cada préstamo va asociado a una cuenta. Consumo: 8% de costes y de 12 a 120 cuotas.
