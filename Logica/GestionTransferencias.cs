@@ -50,11 +50,11 @@ public class GestionTransferencias
     ){
         if (!existeCuenta(CCC_Origen))
         {
-            throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
+            throw new ArgumentException("La cuenta de origen no existe para una transferencia", nameof(CCC_Origen));
         }
         if (!destinoExterno && !existeCuenta(CCC_Destino))
         {
-            throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
+            throw new ArgumentException("La cuenta de destino no existe para una transferencia", nameof(CCC_Destino));
         }
         if (importe <= 0)
         {
@@ -82,11 +82,11 @@ public class GestionTransferencias
     {
         if (CCC_Origen is not null && !existeCuenta(CCC_Origen))
         {
-            throw new ArgumentException(nameof(CCC_Origen),"La cuenta de origen no existe para una transferencia");
+            throw new ArgumentException("La cuenta de origen no existe para una transferencia", nameof(CCC_Origen));
         }
         if (CCC_Destino is not null && !destinoExterno && !existeCuenta(CCC_Destino))
         {
-            throw new ArgumentException(nameof(CCC_Destino),"La cuenta de destino no existe para una transferencia");
+            throw new ArgumentException("La cuenta de destino no existe para una transferencia", nameof(CCC_Destino));
         }
         if (Importe is not null && Importe <= 0)
         {

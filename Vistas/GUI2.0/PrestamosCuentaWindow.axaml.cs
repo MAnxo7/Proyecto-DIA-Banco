@@ -96,7 +96,9 @@ public partial class PrestamosCuentaWindow : UserControl
         ActualizarResumen();
     }
 
-    // Enseña el total a devolver y la cuota antes de guardar
+    // Enseña el total a devolver y la cuota antes de guardar.
+    // La cuenta la hace un préstamo de prueba (no se guarda en ningún sitio),
+    // así sale exactamente igual que el préstamo de verdad.
     private void ActualizarResumen()
     {
         decimal? importe = ImporteNum.Value;
@@ -107,10 +109,15 @@ public partial class PrestamosCuentaWindow : UserControl
             return;
         }
 
-        decimal costes = TipoElegido == TipoPrestamo.Vivienda ? 0.05m : 0.08m;
-        decimal total = Math.Round(importe.Value * (1 + costes), 2);
-        decimal cuota = Math.Round(total / cuotas.Value, 2);
-        ResumenTxt.Text = $"Total a devolver: {total:N2} € ({costes:P0} de costes)\nCuota: {cuota:N2} €";
+        try
+        {
+            Prestamo p = Prestamo.Crea(TipoElegido, 0, ccc, importe.Value, (int)cuotas.Value, DateTime.Today);
+            ResumenTxt.Text = $"Total a devolver: {p.ImporteTotal:N2} € ({p.PorcentajeCostes:P0} de costes)\nCuota: {p.Cuota:N2} €";
+        }
+        catch (ArgumentException ex)
+        {
+            ResumenTxt.Text = ex.Message;
+        }
     }
 
     private void Guardar()

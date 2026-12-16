@@ -55,7 +55,7 @@ public class GestionCuentas
         if (tieneProductosAsociados(ccc))
         {
             throw new InvalidOperationException(
-                "La cuenta tiene préstamos o transferencias asociados");
+                "La cuenta tiene préstamos asociados");
         }
 
         cuentas.Remove(ccc);
@@ -453,7 +453,7 @@ public abstract class Cuenta
 
     public virtual void ModificarInteres(decimal interes)
     {
-        throw new InvalidOperationException("Esta cuenta no tiene inteereses");
+        throw new InvalidOperationException("Esta cuenta no tiene intereses");
     }
 
     public decimal AplicarInteresMensual()
