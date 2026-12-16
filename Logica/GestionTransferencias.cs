@@ -3,7 +3,6 @@ using System.Xml.Linq;
 namespace Logica;
 public class GestionTransferencias
 {   
-    public int CountTransferencias => transferencias_dict.Values.Count;
     private Dictionary<int,Transferencia> transferencias_dict;
     private int actualID;
     

@@ -115,8 +115,6 @@ public class Cliente
 // Gestión de clientes: altas, bajas, modificaciones, consultas y XML
 public class GestionClientes
 {
-    public const string ArchivoPorDefecto = "clientes.xml";
-
     // Nos lo pasa Banco para saber si un cliente tiene cuentas
     private readonly Func<string, bool> tieneCuentas;
 
@@ -201,7 +199,7 @@ public class GestionClientes
 
     // --- Guardar (XML) ---
 
-    public void Guardar(string ruta = ArchivoPorDefecto)
+    public void Guardar(string ruta)
     {
         var doc = new XDocument(
             new XDeclaration("1.0", "utf-8", "yes"),
@@ -220,7 +218,7 @@ public class GestionClientes
     // --- Cargar (XML) ---
 
     // Sustituye los clientes actuales. Si el archivo no existe no hace nada
-    public void Cargar(string ruta = ArchivoPorDefecto)
+    public void Cargar(string ruta)
     {
         if (!File.Exists(ruta)) return;
 

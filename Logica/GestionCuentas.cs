@@ -157,12 +157,6 @@ public class GestionCuentas
         return cuenta.AplicarInteresMensual();
     }
 
-    public List<MovimientoCuenta> ObtenerMovimientos(string ccc)
-    {
-        Cuenta cuenta = ObtenerCuenta(ccc);
-        return cuenta.Movimientos.ToList();
-    }
-
     internal void RestaurarCuentas(List<Cuenta> cuentasGuardadas)
     {
         Dictionary<string, Cuenta> recuperadas =
