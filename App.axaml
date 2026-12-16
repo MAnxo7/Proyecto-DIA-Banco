@@ -4,7 +4,7 @@
              RequestedThemeVariant="Light">
 
     <Application.Resources>
-        <!-- Color principal de la aplicación (botones "accent", selección…) -->
+        <!-- Color principal (botones "accent", selección, etc.) -->
         <Color x:Key="SystemAccentColor">#1E4FD8</Color>
         <Color x:Key="SystemAccentColorDark1">#1A43B8</Color>
         <Color x:Key="SystemAccentColorLight1">#3D6BEA</Color>

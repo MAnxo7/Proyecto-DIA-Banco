@@ -15,7 +15,7 @@
 
         <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16" Margin="24,20">
 
-            <!-- ======================= Listado ======================= -->
+            <!-- Lista de clientes -->
             <Border Grid.Column="0" Classes="tarjeta">
                 <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
                     <Grid ColumnDefinitions="*,Auto">
@@ -44,7 +44,7 @@
                 </Grid>
             </Border>
 
-            <!-- ======================= Formulario ======================= -->
+            <!-- Formulario -->
             <Border Grid.Column="1" Classes="tarjeta">
                 <ScrollViewer>
                     <StackPanel Spacing="6">

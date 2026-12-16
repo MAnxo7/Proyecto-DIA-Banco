@@ -7,15 +7,9 @@ using GestionBancaria;
 
 namespace Logica;
 
-/// <summary>
-/// Datos de ejemplo para tener siempre el banco con contenido.
-/// Se generan con una semilla fija (siempre salen los mismos) y usando los métodos
-/// normales de cada módulo, así que pasan todas las validaciones (DNI con letra
-/// correcta, teléfonos, emails, CCC de 20 dígitos, cuotas, saldos…).
-///
-/// Es idempotente: al arrancar solo añade los clientes de ejemplo que falten,
-/// y solo crea cuentas, préstamos y transferencias para esos clientes nuevos.
-/// </summary>
+// Crea clientes, cuentas, préstamos y transferencias de ejemplo para que el
+// banco no esté vacío. La semilla es fija, así que siempre salen los mismos.
+// Al arrancar solo añade los clientes de ejemplo que falten.
 public static class DatosEjemplo
 {
     private const string LetrasDni = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -45,13 +39,13 @@ public static class DatosEjemplo
         "Ourense", "Vigo", "Pontevedra", "Santiago de Compostela", "A Coruña", "Lugo", "Madrid"
     };
 
-    /// <summary>Añade los datos de ejemplo que falten. Devuelve cuántos clientes ha añadido.</summary>
+    // Devuelve cuántos clientes ha añadido
     public static int Asegurar(Banco banco, int numClientes = 12)
     {
-        var rnd = new Random(2026);   // semilla fija → siempre los mismos datos
+        var rnd = new Random(2026);   // semilla fija para que salgan siempre los mismos
         var nuevos = new List<Cliente>();
 
-        // ------------------------------ Clientes ------------------------------
+        // Clientes
         for (int i = 0; i < numClientes; i++)
         {
             string nombre = Nombres[rnd.Next(Nombres.Length)];
@@ -75,7 +69,7 @@ public static class DatosEjemplo
 
         if (nuevos.Count == 0) return 0;
 
-        // ------------------------------ Cuentas ------------------------------
+        // Cuentas
         var cuentasNuevas = new List<Cuenta>();
         foreach (var cliente in nuevos)
         {
@@ -84,7 +78,7 @@ public static class DatosEjemplo
             {
                 var titulares = new List<string> { cliente.Dni };
 
-                // Algunas cuentas compartidas con otro cliente nuevo
+                // de vez en cuando una cuenta compartida con otro cliente
                 if (k > 0 && rnd.Next(4) == 0)
                 {
                     var otro = nuevos[rnd.Next(nuevos.Count)];
@@ -103,20 +97,20 @@ public static class DatosEjemplo
                             : (Cuenta)new CuentaVivienda(ccc, titulares, Math.Round(1m + (decimal)rnd.NextDouble() * 2m, 2), apertura);
 
                     banco.gestionCuentas.CrearCuenta(cuenta);
-                    banco.gestionCuentas.Depositar(ccc, rnd.Next(5, 400) * 50m);   // 250 € a 20.000 €
+                    banco.gestionCuentas.Depositar(ccc, rnd.Next(5, 400) * 50m);   // entre 250 y 20000 €
                     cuentasNuevas.Add(cuenta);
                 }
                 catch (Exception) { }
             }
         }
 
-        // ------------------------------ Préstamos ------------------------------
+        // Préstamos
         foreach (var cuenta in cuentasNuevas.Where(_ => rnd.Next(3) == 0))
         {
             var tipo = rnd.Next(3) == 0 ? TipoPrestamo.Vivienda : TipoPrestamo.Consumo;
             decimal importe = tipo == TipoPrestamo.Vivienda
-                ? rnd.Next(60, 300) * 1000m      // 60.000 € a 300.000 €
-                : rnd.Next(10, 300) * 100m;      // 1.000 € a 30.000 €
+                ? rnd.Next(60, 300) * 1000m      // entre 60000 y 300000 €
+                : rnd.Next(10, 300) * 100m;      // entre 1000 y 30000 €
             int maxAnios = Prestamo.MaxCuotasDe(tipo) / 12;
             int cuotas = rnd.Next(1, maxAnios + 1) * 12;
             DateTime fecha = DateTime.Today.AddDays(-rnd.Next(0, 365));
@@ -125,8 +119,7 @@ public static class DatosEjemplo
             catch (Exception) { }
         }
 
-        // ---------------------------- Transferencias ----------------------------
-        // Solo las cuentas corrientes permiten retiradas, así que son el origen
+        // Transferencias (solo desde corrientes, que son las que permiten retirar)
         var corrientes = cuentasNuevas.OfType<CuentaCorriente>().ToList();
         var todas = banco.gestionCuentas.ObtenerTodas();
         for (int i = 0; i < nuevos.Count * 2 && corrientes.Count > 0 && todas.Count > 1; i++)
@@ -143,7 +136,7 @@ public static class DatosEjemplo
             string destino;
             if (externa)
             {
-                destino = GenerarCcc(rnd, banco);   // CCC que no es de este banco
+                destino = GenerarCcc(rnd, banco);   // una cuenta de otro banco
             }
             else
             {
@@ -158,14 +151,14 @@ public static class DatosEjemplo
         return nuevos.Count;
     }
 
-    // DNI válido: 8 dígitos + letra de control
+    // DNI con la letra bien calculada
     private static string GenerarDni(Random rnd)
     {
         int numero = rnd.Next(10_000_000, 99_999_999);
         return numero.ToString("D8") + LetrasDni[numero % 23];
     }
 
-    // CCC de 20 dígitos que no exista ya
+    // CCC de 20 dígitos que no esté repetido
     private static string GenerarCcc(Random rnd, Banco banco)
     {
         string[] entidades = { "2100", "0049", "0182", "2080", "0081" };

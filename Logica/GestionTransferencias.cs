@@ -117,7 +117,7 @@ public class GestionTransferencias
         root.Save(ruta_fichero);
     }
 
-    // Carga el XML en ESTE gestor (mantiene existeCuenta, el que pasa Banco)
+    // Carga el XML en este mismo gestor para no perder el existeCuenta que pasa Banco
     public void Recuperar(string ruta_fichero)
     {
         GestionTransferencias cargado = CargarDeXML(ruta_fichero);

@@ -6,11 +6,8 @@ using Logica;
 
 namespace PROYECTO;
 
-/// <summary>
-/// Ventana principal: clientes a la izquierda, cuentas del cliente a la derecha
-/// y, con una cuenta elegida, acceso a sus transferencias y préstamos.
-/// Los datos se cargan al arrancar y se guardan solos (banco.xml).
-/// </summary>
+// Ventana principal. A la izquierda los clientes, a la derecha sus cuentas,
+// y con una cuenta elegida se puede ir a sus transferencias o préstamos.
 public partial class PrincipalWindow : Window
 {
     private readonly Banco banco = Banco.getInstancia();
@@ -47,7 +44,7 @@ public partial class PrincipalWindow : Window
                 Navegar("Cuentas", "Todas las cuentas del banco", new GCuentasWindow());
         };
 
-        // Volver al inicio en cualquier momento: botón o tecla Esc
+        // Se vuelve al inicio con el botón o con Esc
         InicioBtn.Click += (_, _) => VolverAInicio();
         KeyDown += (_, e) =>
         {
@@ -58,12 +55,12 @@ public partial class PrincipalWindow : Window
             }
         };
 
-        // Los datos ya se cargaron al arrancar la aplicación
+        // Los datos ya se cargaron en App al arrancar
         RefrescarClientes();
         Estado(banco.Estado, error: banco.Estado.StartsWith("Error"));
     }
 
-    // ---------------------------- Navegación ----------------------------
+    // --- Navegación ---
 
     private void Navegar(string titulo, string subtitulo, Control pantalla)
     {
@@ -86,7 +83,7 @@ public partial class PrincipalWindow : Window
         RefrescarClientes();   // por si han cambiado saldos, clientes o cuentas
     }
 
-    // ---------------------------- Listas ----------------------------
+    // --- Listas ---
 
     private void RefrescarClientes()
     {

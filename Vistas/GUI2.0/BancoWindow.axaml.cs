@@ -2,8 +2,7 @@ using Avalonia.Controls;
 
 namespace PROYECTO;
 
-// Ya no se usa: la aplicación arranca directamente en PrincipalWindow.
-// Se puede borrar junto con BancoWindow.axaml (git rm).
+// Ya no se usa, ahora la app arranca en PrincipalWindow
 public partial class BancoWindow : Window
 {
     public BancoWindow()

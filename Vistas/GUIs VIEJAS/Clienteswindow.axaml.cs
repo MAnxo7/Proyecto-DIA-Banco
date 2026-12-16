@@ -41,7 +41,7 @@ public partial class ClientesWindow : UserControl
         if (actual != null) ListaClientes.SelectedItem = actual;
     }
 
-    // Quita la selección y vacía el formulario (modo alta)
+    // Deja el formulario vacío para dar de alta
     private void QuitarSeleccion()
     {
         editando = null;
@@ -52,7 +52,7 @@ public partial class ClientesWindow : UserControl
         EliminarBtn.IsEnabled = false;
     }
 
-    // Rellena el formulario con el cliente seleccionado (modo modificación)
+    // Rellena el formulario con el cliente elegido para modificarlo
     private void AlCambiarSeleccion()
     {
         if (ListaClientes.SelectedItem is not Cliente c) return;
@@ -97,8 +97,8 @@ public partial class ClientesWindow : UserControl
         }
     }
 
-    // Baja. Si el cliente es titular de alguna cuenta, GestionClientes lanza
-    // una excepción y se muestra el error en la barra de estado.
+    // Si el cliente tiene cuentas, GestionClientes lanza una excepción
+    // y la enseñamos en la barra de estado
     private void DarDeBaja()
     {
         if (editando == null) return;

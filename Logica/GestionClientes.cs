@@ -4,9 +4,7 @@ using System.Xml.Linq;
 
 namespace Logica;
 
-/// <summary>
-/// Cliente del banco. El DNI es la clave y no se puede modificar una vez creado.
-/// </summary>
+// El DNI es la clave del cliente, por eso no se puede cambiar
 public class Cliente
 {
     private const string LetrasDni = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -77,9 +75,10 @@ public class Cliente
         }
     }
 
-    // ---------- Validaciones (estáticas para poder usarlas desde la UI) ----------
+    // --- Validaciones (static para poder usarlas también desde la pantalla) ---
 
-    /// <summary>DNI (8 dígitos + letra) o NIE (X/Y/Z + 7 dígitos + letra), con letra de control.</summary>
+    // DNI (8 números y letra) o NIE (X, Y o Z, 7 números y letra).
+    // Comprueba también que la letra sea la correcta.
     public static bool DniValido(string dni)
     {
         if (string.IsNullOrWhiteSpace(dni)) return false;
@@ -87,7 +86,7 @@ public class Cliente
 
         if (!Regex.IsMatch(dni, @"^[XYZ0-9]\d{7}[A-Z]$")) return false;
 
-        // NIE: X->0, Y->1, Z->2
+        // En el NIE la X vale 0, la Y 1 y la Z 2
         string numero = dni[0] switch
         {
             'X' => "0" + dni[1..8],
@@ -99,7 +98,7 @@ public class Cliente
         return LetrasDni[int.Parse(numero) % 23] == dni[8];
     }
 
-    /// <summary>Teléfono español: 9 dígitos empezando por 6, 7, 8 o 9 (opcionalmente con +34).</summary>
+    // 9 números que empiezan por 6, 7, 8 o 9. Se puede poner +34 delante
     public static bool TelefonoValido(string tlf) =>
         !string.IsNullOrWhiteSpace(tlf) && Regex.IsMatch(tlf.Replace(" ", ""), @"^(\+34)?[6789]\d{8}$");
 
@@ -113,15 +112,12 @@ public class Cliente
     public override int GetHashCode() => Dni.GetHashCode();
 }
 
-/// <summary>
-/// Gestión de clientes: altas, bajas, modificaciones, consultas, y salvaguarda/recuperación en XML.
-/// La colección es observable para poder enlazarla directamente desde Avalonia.
-/// </summary>
+// Gestión de clientes: altas, bajas, modificaciones, consultas y XML
 public class GestionClientes
 {
     public const string ArchivoPorDefecto = "clientes.xml";
 
-    // Dice si un DNI es titular de alguna cuenta (lo pasa Banco)
+    // Nos lo pasa Banco para saber si un cliente tiene cuentas
     private readonly Func<string, bool> tieneCuentas;
 
     public GestionClientes(Func<string, bool>? tieneCuentas = null)
@@ -133,7 +129,7 @@ public class GestionClientes
 
     public int Count => Clientes.Count;
 
-    // ---------------------------- Altas ----------------------------
+    // --- Altas ---
 
     public void Alta(Cliente cliente)
     {
@@ -143,10 +139,9 @@ public class GestionClientes
         Clientes.Add(cliente);
     }
 
-    // ---------------------------- Bajas ----------------------------
+    // --- Bajas ---
 
-    /// <returns>true si se eliminó, false si no existía.</returns>
-    /// <exception cref="InvalidOperationException">Si el cliente es titular de alguna cuenta.</exception>
+    // Devuelve false si no existía. Si el cliente tiene cuentas lanza una excepción
     public bool Baja(string dni)
     {
         var cliente = Buscar(dni);
@@ -159,15 +154,16 @@ public class GestionClientes
         return Clientes.Remove(cliente);
     }
 
-    // ------------------------ Modificaciones ------------------------
+    // --- Modificaciones ---
 
-    /// <summary>Modifica los datos de un cliente (el DNI no se puede cambiar).</summary>
+    // Todo menos el DNI
     public void Modificar(string dni, string nombre, string telefono, string email, string direccion)
     {
         var cliente = Buscar(dni)
             ?? throw new KeyNotFoundException($"No existe ningún cliente con DNI {dni}");
 
-        // Validamos todo antes de tocar nada, para no dejar el cliente a medias
+        // Creamos un cliente nuevo solo para validar los datos,
+        // así si algo está mal no se queda a medias
         var validado = new Cliente(cliente.Dni, nombre, telefono, email, direccion);
 
         cliente.Nombre = validado.Nombre;
@@ -175,12 +171,12 @@ public class GestionClientes
         cliente.Email = validado.Email;
         cliente.Direccion = validado.Direccion;
 
-        // Reemplazamos el elemento para que la UI refresque la lista
+        // Lo volvemos a poner en la lista para que se refresque
         int i = Clientes.IndexOf(cliente);
         Clientes[i] = cliente;
     }
 
-    // -------------------------- Consultas --------------------------
+    // --- Consultas ---
 
     public bool Existe(string dni) => Buscar(dni) != null;
 
@@ -191,7 +187,7 @@ public class GestionClientes
         return Clientes.FirstOrDefault(c => c.Dni == dni);
     }
 
-    /// <summary>Búsqueda libre por DNI, nombre, teléfono o email (contiene, sin distinguir mayúsculas).</summary>
+    // Busca el texto en el DNI, nombre, teléfono o email, sin mirar mayúsculas
     public IEnumerable<Cliente> Filtrar(string texto)
     {
         if (string.IsNullOrWhiteSpace(texto)) return Clientes;
@@ -203,7 +199,7 @@ public class GestionClientes
             c.Email.Contains(texto, StringComparison.OrdinalIgnoreCase));
     }
 
-    // -------------------- Salvaguarda (XML) --------------------
+    // --- Guardar (XML) ---
 
     public void Guardar(string ruta = ArchivoPorDefecto)
     {
@@ -221,9 +217,9 @@ public class GestionClientes
         doc.Save(ruta);
     }
 
-    // -------------------- Recuperación (XML) --------------------
+    // --- Cargar (XML) ---
 
-    /// <summary>Carga los clientes del XML, sustituyendo los actuales. Si el archivo no existe no hace nada.</summary>
+    // Sustituye los clientes actuales. Si el archivo no existe no hace nada
     public void Cargar(string ruta = ArchivoPorDefecto)
     {
         if (!File.Exists(ruta)) return;

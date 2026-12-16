@@ -7,7 +7,7 @@ using Logica;
 
 namespace PROYECTO;
 
-/// <summary>Préstamos asociados a una cuenta.</summary>
+// Pantalla de los préstamos de una cuenta
 public partial class PrestamosCuentaWindow : UserControl
 {
     private readonly Banco banco = Banco.getInstancia();
@@ -18,7 +18,7 @@ public partial class PrestamosCuentaWindow : UserControl
     private TipoPrestamo TipoElegido =>
         TipoCombo.SelectedItem is TipoPrestamo t ? t : TipoPrestamo.Consumo;
 
-    // Constructor vacío solo para el diseñador de Avalonia
+    // Este constructor solo lo usa el diseñador de Avalonia
     public PrestamosCuentaWindow() : this("") { }
 
     public PrestamosCuentaWindow(string ccc)
@@ -50,7 +50,7 @@ public partial class PrestamosCuentaWindow : UserControl
         Estado($"{lista.Count} préstamo(s) en esta cuenta.");
     }
 
-    // Título con el saldo actual de la cuenta
+    // Pone arriba el saldo actual de la cuenta
     private void ActualizarTitulo()
     {
         string saldo = banco.gestionCuentas.ExisteCuenta(ccc)
@@ -88,7 +88,7 @@ public partial class PrestamosCuentaWindow : UserControl
         AlCambiarTipo();
     }
 
-    // Ajusta el máximo de cuotas al tipo (consumo 120, vivienda 360)
+    // Consumo admite hasta 120 cuotas y vivienda hasta 360
     private void AlCambiarTipo()
     {
         int max = Prestamo.MaxCuotasDe(TipoElegido);
@@ -97,7 +97,7 @@ public partial class PrestamosCuentaWindow : UserControl
         ActualizarResumen();
     }
 
-    // Muestra el total con costes y la cuota estimada
+    // Enseña el total a devolver y la cuota antes de guardar
     private void ActualizarResumen()
     {
         decimal? importe = ImporteNum.Value;
