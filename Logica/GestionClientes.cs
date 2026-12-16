@@ -153,7 +153,8 @@ public class GestionClientes
         if (cliente == null) return false;
 
         if (tieneCuentas(cliente.Dni))
-            throw new InvalidOperationException($"El cliente {cliente.Dni} es titular de alguna cuenta");
+            throw new InvalidOperationException(
+                $"No se puede dar de baja: {cliente.Dni} es titular de alguna cuenta. Ciérralas o quítalo como titular primero.");
 
         return Clientes.Remove(cliente);
     }
