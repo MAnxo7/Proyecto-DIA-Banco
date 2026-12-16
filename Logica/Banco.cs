@@ -44,54 +44,12 @@ public class Banco
     }
 
     // --- Guardar y cargar ---
-    // Todo se guarda en banco.xml. Cada gestor guarda su parte con su
-    // propio formato y aquí solo las juntamos.
+    // Se guarda y se carga a mano con los botones de la pantalla principal.
+    // El banco empieza vacío hasta que se pulsa Cargar.
+    // Todo va en banco.xml: cada gestor guarda su parte con su propio formato
+    // y aquí solo las juntamos.
 
     public const string ArchivoBanco = "banco.xml";
-
-    // Mensaje para la barra de estado: cómo fue la carga o si falló el guardado
-    public string Estado { get; private set; } = "";
-
-    // Para no guardar mil veces mientras se crean los datos de ejemplo
-    private bool guardadoPausado = false;
-
-    // Se llama al arrancar: carga banco.xml y añade los datos de ejemplo que falten
-    public void Iniciar()
-    {
-        try
-        {
-            bool cargado = Cargar();
-
-            guardadoPausado = true;
-            int anadidos;
-            try { anadidos = DatosEjemplo.Asegurar(this); }
-            finally { guardadoPausado = false; }
-            if (anadidos > 0) Guardar();
-
-            Estado = (cargado ? $"Cargado {ArchivoBanco}" : $"Creado {ArchivoBanco}") +
-                     $": {gestionBancaria.Count} cliente(s), {gestionCuentas.ObtenerTodas().Count} cuenta(s)" +
-                     (anadidos > 0 ? $" ({anadidos} clientes de ejemplo anadidos)." : ".");
-        }
-        catch (Exception ex)
-        {
-            Estado = $"Error al cargar {ArchivoBanco}: {ex.Message}";
-        }
-    }
-
-    // Se llama después de cada cambio y al cerrar. Si falla no lanza
-    // la excepción, solo deja el error en Estado
-    public void Autoguardar()
-    {
-        if (guardadoPausado) return;
-        try
-        {
-            Guardar();
-        }
-        catch (Exception ex)
-        {
-            Estado = $"Error al guardar {ArchivoBanco}: {ex.Message}";
-        }
-    }
 
     public void Guardar(string ruta = ArchivoBanco)
     {
@@ -107,7 +65,7 @@ public class Banco
         File.Move(tmp, ruta, overwrite: true);
     }
 
-    // Devuelve false si banco.xml no existe
+    // Sustituye lo que haya en memoria. Devuelve false si banco.xml no existe
     public bool Cargar(string ruta = ArchivoBanco)
     {
         if (!File.Exists(ruta)) return false;
@@ -116,12 +74,14 @@ public class Banco
         if (raiz.Name != "banco")
             throw new FormatException($"{ruta} no es un archivo del banco");
 
-        // El orden importa: las cuentas necesitan que existan los clientes,
-        // y los préstamos y transferencias necesitan las cuentas
+        // El orden importa. Los clientes primero, porque las cuentas los necesitan.
+        // Las cuentas al final, porque al cargarlas se comprueba que no se quede ningún
+        // préstamo sin su cuenta, y eso hay que mirarlo con los préstamos del archivo
+        // y no con los que había antes en memoria.
         CargarSeccion(raiz, "clientes", f => gestionBancaria.Cargar(f));
-        CargarSeccion(raiz, "Cuentas", f => PersistenciaCuentasXml.Cargar(gestionCuentas, f));
         CargarSeccion(raiz, "prestamos", f => gestionPrestamos.Recupera(f));
         CargarSeccion(raiz, "gestor_transferencias", f => gestionTransferencias.Recuperar(f));
+        CargarSeccion(raiz, "Cuentas", f => PersistenciaCuentasXml.Cargar(gestionCuentas, f));
         return true;
     }
 
@@ -185,7 +145,6 @@ public class Banco
 
         Aplicar(origen, destino, importe);   // falla si no hay saldo o la cuenta no permite retiradas
         gestionTransferencias.CrearTransferencia(origen, destino, importe, fecha, periodica, destinoExterno);
-        Autoguardar();
     }
 
     // Borra la transferencia y devuelve el dinero al origen
@@ -195,7 +154,6 @@ public class Banco
 
         Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // falla si el destino ya no tiene ese dinero
         gestionTransferencias.EliminarTransferencia(id);
-        Autoguardar();
     }
 
     // Deshace la transferencia antigua y aplica la nueva
@@ -219,7 +177,6 @@ public class Banco
         Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // falla si el destino ya no tiene ese dinero
         Aplicar(t.CCC_Origen, destino, importe);             // esto ya no falla, lo hemos comprobado arriba
         gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
-        Autoguardar();
     }
 
     private void ValidarDestino(string origen, string destino, bool externo)
@@ -269,7 +226,6 @@ public class Banco
     {
         Prestamo p = gestionPrestamos.Alta(tipo, ccc, importe, cuotas, fecha);   // aquí se valida todo (cuenta, importe y cuotas)
         gestionCuentas.Depositar(ccc, importe);
-        Autoguardar();
         return p;
     }
 
@@ -292,7 +248,6 @@ public class Banco
         else if (diferencia > 0)
             gestionCuentas.Depositar(p.Ccc, diferencia);
 
-        Autoguardar();
     }
 
     // Al cancelar se retira de la cuenta lo que se ingresó
@@ -305,6 +260,5 @@ public class Banco
             gestionCuentas.RetirarPorAnulacion(p.Ccc, p.ImportePedido);   // falla si no hay saldo
 
         gestionPrestamos.Baja(id);
-        Autoguardar();
     }
 }

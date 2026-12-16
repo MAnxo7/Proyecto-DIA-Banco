@@ -44,6 +44,9 @@ public partial class PrincipalWindow : Window
                 Navegar("Cuentas", "Todas las cuentas del banco", new GCuentasWindow());
         };
 
+        GuardarBtn.Click += (_, _) => Guardar();
+        CargarBtn.Click += (_, _) => Cargar();
+
         // Se vuelve al inicio con el botón o con Esc
         InicioBtn.Click += (_, _) => VolverAInicio();
         KeyDown += (_, e) =>
@@ -55,9 +58,43 @@ public partial class PrincipalWindow : Window
             }
         };
 
-        // Los datos ya se cargaron en App al arrancar
         RefrescarClientes();
-        Estado(banco.Estado, error: banco.Estado.StartsWith("Error"));
+        Estado($"Pulsa Cargar para abrir {Banco.ArchivoBanco}.");
+    }
+
+    // --- Guardar y cargar ---
+
+    private void Guardar()
+    {
+        try
+        {
+            banco.Guardar();
+            Estado($"Guardado en {Banco.ArchivoBanco}.");
+        }
+        catch (Exception ex)
+        {
+            Estado($"Error al guardar: {ex.Message}", error: true);
+        }
+    }
+
+    private void Cargar()
+    {
+        try
+        {
+            if (!banco.Cargar())
+            {
+                Estado($"No existe {Banco.ArchivoBanco}.", error: true);
+                return;
+            }
+            RefrescarClientes();
+            Estado($"Cargado {Banco.ArchivoBanco}: {banco.gestionBancaria.Count} cliente(s), " +
+                   $"{banco.gestionCuentas.ObtenerTodas().Count} cuenta(s).");
+        }
+        catch (Exception ex)
+        {
+            RefrescarClientes();   // por si se ha quedado a medias
+            Estado($"Error al cargar: {ex.Message}", error: true);
+        }
     }
 
     // --- Navegación ---
@@ -70,6 +107,7 @@ public partial class PrincipalWindow : Window
         Contenido.IsVisible = true;
         InicioPanel.IsVisible = false;
         InicioBtn.IsVisible = true;
+        ArchivoPanel.IsVisible = false;
     }
 
     private void VolverAInicio()
@@ -78,6 +116,7 @@ public partial class PrincipalWindow : Window
         Contenido.IsVisible = false;
         InicioPanel.IsVisible = true;
         InicioBtn.IsVisible = false;
+        ArchivoPanel.IsVisible = true;
         TituloTxt.Text = "Banco";
         SubtituloTxt.Text = "Clientes, cuentas, transferencias y préstamos";
         RefrescarClientes();   // por si han cambiado saldos, clientes o cuentas

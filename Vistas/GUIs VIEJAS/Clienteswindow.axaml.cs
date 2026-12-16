@@ -88,7 +88,6 @@ public partial class ClientesWindow : UserControl
                 Estado($"Cliente {editando.Dni} modificado.");
             }
 
-            Banco.getInstancia().Autoguardar();
             RefrescarLista();
         }
         catch (Exception ex)
@@ -107,7 +106,6 @@ public partial class ClientesWindow : UserControl
         try
         {
             gestor.Baja(dni);
-            Banco.getInstancia().Autoguardar();
             QuitarSeleccion();
             RefrescarLista();
             Estado($"Cliente {dni} dado de baja.");

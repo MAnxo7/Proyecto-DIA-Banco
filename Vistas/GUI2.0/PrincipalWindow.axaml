@@ -12,12 +12,18 @@
 
         <!-- Cabecera -->
         <Border DockPanel.Dock="Top" Classes="cabecera">
-            <Grid ColumnDefinitions="Auto,*">
+            <Grid ColumnDefinitions="Auto,*,Auto">
                 <Button Grid.Column="0" Name="InicioBtn" Classes="volver" Content="←  Inicio"
                         IsVisible="False" VerticalAlignment="Center" Margin="0,0,18,0" />
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock Name="TituloTxt" Classes="titulo" Text="Banco" />
                     <TextBlock Name="SubtituloTxt" Text="Clientes, cuentas, transferencias y préstamos" Opacity="0.85" />
+                </StackPanel>
+                <!-- Guardar y cargar banco.xml (solo en la pantalla de inicio) -->
+                <StackPanel Grid.Column="2" Name="ArchivoPanel" Orientation="Horizontal" Spacing="8"
+                            VerticalAlignment="Center">
+                    <Button Name="GuardarBtn" Classes="volver" Content="Guardar" />
+                    <Button Name="CargarBtn" Classes="volver" Content="Cargar" />
                 </StackPanel>
             </Grid>
         </Border>
