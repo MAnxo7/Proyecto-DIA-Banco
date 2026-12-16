@@ -176,6 +176,11 @@ public class Banco
     // Operaciones que mueven dinero entre módulos.
     // La interfaz debe usar ESTOS métodos (no los de cada gestor por separado)
     // para que el saldo de las cuentas cambie.
+    //
+    // Para no dejar nada a medias, todos siguen el mismo orden:
+    //   1. Validar todo lo que se pueda antes de tocar nada.
+    //   2. Hacer el único paso que todavía puede fallar (si falla, no se ha tocado nada).
+    //   3. Hacer el resto, que ya no puede fallar.
     // =====================================================================
 
     // ---------------------------- Transferencias ----------------------------
@@ -191,16 +196,8 @@ public class Banco
             throw new ArgumentException("La cuenta de origen no existe");
         ValidarDestino(origen, destino, destinoExterno);
 
-        Aplicar(origen, destino, importe);                 // falla si no hay saldo
-        try
-        {
-            gestionTransferencias.CrearTransferencia(origen, destino, importe, fecha, periodica, destinoExterno);
-        }
-        catch
-        {
-            Revertir(origen, destino, importe);
-            throw;
-        }
+        Aplicar(origen, destino, importe);   // puede fallar: tipo de cuenta o saldo
+        gestionTransferencias.CrearTransferencia(origen, destino, importe, fecha, periodica, destinoExterno);
         Autoguardar();
     }
 
@@ -209,16 +206,8 @@ public class Banco
     {
         Transferencia t = gestionTransferencias.GetTransferencia(id);
 
-        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);  // falla si el destino ya no tiene ese saldo
-        try
-        {
-            gestionTransferencias.EliminarTransferencia(id);
-        }
-        catch
-        {
-            ReaplicarSinRestricciones(t.CCC_Origen, t.CCC_Destino, t.Importe);
-            throw;
-        }
+        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // puede fallar: el destino ya no tiene ese saldo
+        gestionTransferencias.EliminarTransferencia(id);
         Autoguardar();
     }
 
@@ -230,28 +219,20 @@ public class Banco
         Transferencia t = gestionTransferencias.GetTransferencia(id);
         ValidarDestino(t.CCC_Origen, destino, destinoExterno);
 
-        // 1. Deshacemos la antigua
-        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);
+        // Único caso en el que no se puede validar todo antes: el saldo disponible
+        // para la nueva depende de haber deshecho la antigua.
+        Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // puede fallar: el destino ya no tiene ese saldo
         try
         {
-            // 2. Aplicamos la nueva
-            Aplicar(t.CCC_Origen, destino, importe);
-            try
-            {
-                gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
-            }
-            catch
-            {
-                Revertir(t.CCC_Origen, destino, importe);
-                throw;
-            }
+            Aplicar(t.CCC_Origen, destino, importe);         // puede fallar: saldo
         }
         catch
         {
-            // 3. Si algo falla, la antigua queda como estaba
+            // La nueva no se puede hacer: la antigua vuelve a quedar como estaba
             ReaplicarSinRestricciones(t.CCC_Origen, t.CCC_Destino, t.Importe);
             throw;
         }
+        gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
         Autoguardar();
     }
 
@@ -275,23 +256,17 @@ public class Banco
         }
     }
 
-    // Sale del origen (respetando sus reglas) y entra en el destino si es de este banco
+    // Sale del origen (respetando sus reglas) y entra en el destino si es de este banco.
+    // Solo puede fallar la retirada, que va primero: si falla, no se ha tocado nada.
     private void Aplicar(string origen, string destino, decimal importe)
     {
         gestionCuentas.Retirar(origen, importe);
-        if (!existeCuenta(destino)) return;
-        try
-        {
+        if (existeCuenta(destino))
             gestionCuentas.Depositar(destino, importe);
-        }
-        catch
-        {
-            gestionCuentas.Depositar(origen, importe);
-            throw;
-        }
     }
 
-    // Deshace Aplicar: lo que entró en el destino (si es nuestro) vuelve al origen
+    // Deshace Aplicar: lo que entró en el destino (si es nuestro) vuelve al origen.
+    // Solo puede fallar la retirada del destino, que va primero: si falla, no se ha tocado nada.
     private void Revertir(string origen, string destino, decimal importe)
     {
         if (existeCuenta(destino))
@@ -315,16 +290,8 @@ public class Banco
     public Prestamo ConcederPrestamo(TipoPrestamo tipo, string ccc, decimal importe,
                                      int cuotas, DateTime fecha)
     {
-        Prestamo p = gestionPrestamos.Alta(tipo, ccc, importe, cuotas, fecha);
-        try
-        {
-            gestionCuentas.Depositar(ccc, importe);
-        }
-        catch
-        {
-            gestionPrestamos.Baja(p.Id);
-            throw;
-        }
+        Prestamo p = gestionPrestamos.Alta(tipo, ccc, importe, cuotas, fecha);   // puede fallar: valida cuenta, importe y cuotas
+        gestionCuentas.Depositar(ccc, importe);
         Autoguardar();
         return p;
     }
@@ -337,21 +304,15 @@ public class Banco
 
         decimal diferencia = importe - p.ImportePedido;
 
-        // Si se reduce, primero retiramos lo que sobra (falla si no hay saldo)
+        // Si se reduce, habrá que retirar lo que sobra: se comprueba antes de tocar nada
+        if (diferencia < 0 && gestionCuentas.ConsultarSaldo(p.Ccc) < -diferencia)
+            throw new InvalidOperationException("Saldo insuficiente");
+
+        gestionPrestamos.Modifica(id, p.Ccc, importe, cuotas, fecha);   // puede fallar: valida importe y cuotas
+
         if (diferencia < 0)
             gestionCuentas.RetirarPorAnulacion(p.Ccc, -diferencia);
-
-        try
-        {
-            gestionPrestamos.Modifica(id, p.Ccc, importe, cuotas, fecha);
-        }
-        catch
-        {
-            if (diferencia < 0) gestionCuentas.Depositar(p.Ccc, -diferencia);
-            throw;
-        }
-
-        if (diferencia > 0)
+        else if (diferencia > 0)
             gestionCuentas.Depositar(p.Ccc, diferencia);
 
         Autoguardar();
