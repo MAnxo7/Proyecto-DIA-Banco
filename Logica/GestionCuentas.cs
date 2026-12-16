@@ -142,7 +142,7 @@ public class GestionCuentas
     internal void RetirarPorAnulacion(string ccc, decimal importe)
     {
         Cuenta cuenta = ObtenerCuenta(ccc);
-        cuenta.Retirar(importe);
+        cuenta.RetirarPorAnulacion(importe);
     }
 
     public decimal ConsultarSaldo(string ccc)
