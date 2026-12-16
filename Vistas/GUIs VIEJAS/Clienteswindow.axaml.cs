@@ -14,7 +14,7 @@ public partial class ClientesWindow : UserControl
     // Cliente que se está editando, o null si es un alta
     private Cliente? editando;
 
-    public ClientesWindow() : this(Banco.getInstancia().gestionBancaria) { }
+    public ClientesWindow() : this(Banco.getInstancia().gestionClientes) { }
 
     // Para usar el gestor compartido de Banco
     public ClientesWindow(GestionClientes gestor)

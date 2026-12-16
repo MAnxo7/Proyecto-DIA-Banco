@@ -56,7 +56,7 @@ public partial class TransferenciasCuentaWindow : UserControl
     }
 
     private string NombresTitulares(Cuenta c) =>
-        string.Join(", ", c.Titulares.Select(dni => banco.gestionBancaria.Buscar(dni)?.Nombre ?? dni));
+        string.Join(", ", c.Titulares.Select(dni => banco.gestionClientes.Buscar(dni)?.Nombre ?? dni));
 
     // Si es de otro banco el CCC se escribe a mano, si no se elige de la lista
     private void ActualizarTipoDestino()

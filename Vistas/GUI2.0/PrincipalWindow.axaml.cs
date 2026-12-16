@@ -35,7 +35,7 @@ public partial class PrincipalWindow : Window
                 Navegar("Préstamos", $"Cuenta {c.CCC}", new PrestamosCuentaWindow(c.CCC));
         };
         GestionarClientesBtn.Click += (_, _) =>
-            Navegar("Gestión de clientes", "Altas, bajas y modificaciones", new ClientesWindow(banco.gestionBancaria));
+            Navegar("Gestión de clientes", "Altas, bajas y modificaciones", new ClientesWindow(banco.gestionClientes));
         GestionarCuentasBtn.Click += (_, _) =>
         {
             if (ClienteSeleccionado is Cliente c)
@@ -87,7 +87,7 @@ public partial class PrincipalWindow : Window
                 return;
             }
             RefrescarClientes();
-            Estado($"Cargado {Banco.ArchivoBanco}: {banco.gestionBancaria.Count} cliente(s), " +
+            Estado($"Cargado {Banco.ArchivoBanco}: {banco.gestionClientes.Count} cliente(s), " +
                    $"{banco.gestionCuentas.ObtenerTodas().Count} cuenta(s).");
         }
         catch (Exception ex)
@@ -127,9 +127,9 @@ public partial class PrincipalWindow : Window
     private void RefrescarClientes()
     {
         var actual = ClienteSeleccionado;
-        ListaClientes.ItemsSource = banco.gestionBancaria.Filtrar(BuscarClienteTxt.Text ?? "").ToList();
-        if (actual != null && banco.gestionBancaria.Existe(actual.Dni))
-            ListaClientes.SelectedItem = banco.gestionBancaria.Buscar(actual.Dni);
+        ListaClientes.ItemsSource = banco.gestionClientes.Filtrar(BuscarClienteTxt.Text ?? "").ToList();
+        if (actual != null && banco.gestionClientes.Existe(actual.Dni))
+            ListaClientes.SelectedItem = banco.gestionClientes.Buscar(actual.Dni);
         RefrescarCuentas();
     }
 
@@ -172,7 +172,7 @@ public partial class PrincipalWindow : Window
         int nPrest = banco.gestionPrestamos.BuscaPorCuenta(cuenta.CCC).Count;
 
         var titulares = cuenta.Titulares
-            .Select(dni => banco.gestionBancaria.Buscar(dni)?.Nombre ?? dni);
+            .Select(dni => banco.gestionClientes.Buscar(dni)?.Nombre ?? dni);
 
         DetalleCuentaTxt.Text =
             $"Titulares: {string.Join(", ", titulares)}\n" +

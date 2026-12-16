@@ -11,7 +11,7 @@ public class Banco
 {
     private static Banco? Instancia = null;
 
-    public GestionClientes gestionBancaria { get; }
+    public GestionClientes gestionClientes { get; }
     public GestionCuentas gestionCuentas { get; }
     public GestionPrestamos gestionPrestamos { get; }
     public GestionTransferencias gestionTransferencias { get; }
@@ -20,10 +20,10 @@ public class Banco
 
     private Banco()
     {
-        gestionBancaria = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
+        gestionClientes = new(dni => gestionCuentas!.BuscarPorTitular(dni).Count > 0);
 
         gestionCuentas = new(
-            dni => gestionBancaria.Existe(dni),
+            dni => gestionClientes.Existe(dni),
             TieneProductosAsociados
         );
 
@@ -54,7 +54,7 @@ public class Banco
     public void Guardar(string ruta = ArchivoBanco)
     {
         var raiz = new XElement("banco",
-            SeccionDe(f => gestionBancaria.Guardar(f)),
+            SeccionDe(f => gestionClientes.Guardar(f)),
             SeccionDe(f => PersistenciaCuentasXml.Guardar(gestionCuentas, f)),
             SeccionDe(f => gestionPrestamos.Guarda(f)),
             SeccionDe(f => gestionTransferencias.GuardarEnXML(f)));
@@ -78,7 +78,7 @@ public class Banco
         // Las cuentas al final, porque al cargarlas se comprueba que no se quede ningún
         // préstamo sin su cuenta, y eso hay que mirarlo con los préstamos del archivo
         // y no con los que había antes en memoria.
-        CargarSeccion(raiz, "clientes", f => gestionBancaria.Cargar(f));
+        CargarSeccion(raiz, "clientes", f => gestionClientes.Cargar(f));
         CargarSeccion(raiz, "prestamos", f => gestionPrestamos.Recupera(f));
         CargarSeccion(raiz, "gestor_transferencias", f => gestionTransferencias.Recuperar(f));
         CargarSeccion(raiz, "Cuentas", f => PersistenciaCuentasXml.Cargar(gestionCuentas, f));
