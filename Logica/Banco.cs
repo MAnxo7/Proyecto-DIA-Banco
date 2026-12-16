@@ -219,19 +219,18 @@ public class Banco
         Transferencia t = gestionTransferencias.GetTransferencia(id);
         ValidarDestino(t.CCC_Origen, destino, destinoExterno);
 
-        // Único caso en el que no se puede validar todo antes: el saldo disponible
-        // para la nueva depende de haber deshecho la antigua.
+        // La nueva sale del mismo origen, que al deshacer la antigua recupera su importe.
+        // No hace falta comprobar el tipo: el origen es corriente (si no, no se habría
+        // podido crear la transferencia) y una cuenta no puede cambiar de tipo.
+        if (!existeCuenta(t.CCC_Origen))
+            throw new InvalidOperationException("La cuenta de origen ya no existe");
+        if (importe <= 0)
+            throw new ArgumentException("El importe debe ser positivo");
+        if (importe > gestionCuentas.ConsultarSaldo(t.CCC_Origen) + t.Importe)
+            throw new InvalidOperationException("Saldo insuficiente");
+
         Revertir(t.CCC_Origen, t.CCC_Destino, t.Importe);   // puede fallar: el destino ya no tiene ese saldo
-        try
-        {
-            Aplicar(t.CCC_Origen, destino, importe);         // puede fallar: saldo
-        }
-        catch
-        {
-            // La nueva no se puede hacer: la antigua vuelve a quedar como estaba
-            ReaplicarSinRestricciones(t.CCC_Origen, t.CCC_Destino, t.Importe);
-            throw;
-        }
+        Aplicar(t.CCC_Origen, destino, importe);             // ya no puede fallar: comprobado arriba
         gestionTransferencias.ModificarTransferencia(id, null, destino, importe, fecha, periodica, destinoExterno);
         Autoguardar();
     }
@@ -273,15 +272,6 @@ public class Banco
             gestionCuentas.RetirarPorAnulacion(destino, importe);   // falla si no queda saldo
         if (existeCuenta(origen))
             gestionCuentas.Depositar(origen, importe);
-    }
-
-    // Vuelve a dejar una transferencia aplicada tras un fallo (sin reglas de tipo de cuenta)
-    private void ReaplicarSinRestricciones(string origen, string destino, decimal importe)
-    {
-        if (existeCuenta(origen))
-            gestionCuentas.RetirarPorAnulacion(origen, importe);
-        if (existeCuenta(destino))
-            gestionCuentas.Depositar(destino, importe);
     }
 
     // ------------------------------- Préstamos -------------------------------
