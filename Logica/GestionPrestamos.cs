@@ -1,20 +1,14 @@
-// Prestamos.cs - Parte de préstamos (David Mariño Rey).
+// GestionPrestamos.cs - Parte de préstamos (David Mariño Rey).
 //
 // Todo en un solo archivo:
 //   1. Modelo: Prestamo (abstracta), PrestamoConsumo y PrestamoVivienda.
 //   2. GestionPrestamos: altas, bajas, modificaciones, consultas y guardado en XML.
-//   3. MenuPrestamos: menú de consola.
-//   4. PruebaPrestamos: un Main solo para probar esta parte por separado.
-//
-// Desde el Main común basta con llamar a: MenuPrestamos.Ejecuta();
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
 namespace GestionBancaria;
@@ -42,13 +36,6 @@ public abstract class Prestamo
 {
     public const int MinCuotas = 12;
     public const int LongitudCcc = 20;
-    public const string FormatoFecha = "dd/MM/yyyy";
-
-    private static readonly NumberFormatInfo FormatoEuros = new NumberFormatInfo
-    {
-        NumberDecimalSeparator = ",",
-        NumberGroupSeparator = "."
-    };
 
     protected Prestamo(int id, string ccc, decimal importePedido, int numCuotas, DateTime fecha)
     {
@@ -108,13 +95,6 @@ public abstract class Prestamo
         Fecha = fecha.Date;
     }
 
-    public override string ToString()
-    {
-        return $"[{Id}] {Tipo} | CCC {Ccc} | {Fecha.ToString(FormatoFecha, CultureInfo.InvariantCulture)}"
-             + $" | Pedido: {Euros(ImportePedido)} | Total: {Euros(ImporteTotal)}"
-             + $" | {NumCuotas} cuotas de {Euros(Cuota)}";
-    }
-
     /// <summary>Un CCC válido son exactamente 20 dígitos.</summary>
     public static bool EsCccValido(string ccc)
     {
@@ -144,12 +124,6 @@ public abstract class Prestamo
             TipoPrestamo.Vivienda => PrestamoVivienda.MaximoCuotas,
             _ => throw new ArgumentException($"Tipo de préstamo desconocido: {tipo}")
         };
-    }
-
-    /// <summary>Formato español: 10800 -> "10.800,00 EUR".</summary>
-    public static string Euros(decimal importe)
-    {
-        return importe.ToString("N2", FormatoEuros) + " EUR";
     }
 
     /// <summary>Redondeo normal a céntimos: 0,525 -> 0,53 (Math.Round por defecto daría 0,52).</summary>
@@ -204,18 +178,11 @@ public class GestionPrestamos
     private int siguienteId = 1;
 
     /// <summary>Crea la gestión de préstamos.</summary>
-    /// <param name="existeCuenta">
-    /// Dice si existe una cuenta con ese CCC. En esta entrega todavía no está el módulo
-    /// de cuentas, así que si no se pasa nada se acepta cualquier CCC de 20 dígitos.
-    /// Al unir el proyecto bastará con pasar algo como: ccc => gestionCuentas.Existe(ccc)
-    /// </param>
-    public GestionPrestamos(Func<string, bool>? existeCuenta = null)
+    /// <param name="existeCuenta">Dice si existe una cuenta con ese CCC (lo pasa Banco).</param>
+    public GestionPrestamos(Func<string, bool> existeCuenta)
     {
-        this.existeCuenta = existeCuenta ?? (ccc => true);
+        this.existeCuenta = existeCuenta;
     }
-
-    /// <summary>Todos los préstamos, en orden de alta (solo lectura).</summary>
-    public IReadOnlyList<Prestamo> Todos => prestamos.AsReadOnly();
 
     // ---------- Altas, bajas y modificaciones ----------
 
@@ -334,377 +301,4 @@ public class GestionPrestamos
             throw new ArgumentException($"No existe ninguna cuenta con el CCC {ccc}.");
         }
     }
-}
-
-// ===================================================================
-// 3. MENÚ DE CONSOLA
-// ===================================================================
-
-public class MenuPrestamos
-{
-    public const string ArchivoPrestamos = "prestamos.xml";
-
-    // Solo cifras y, como mucho, dos decimales con coma o punto: 10000, 10000,50, 10000.5
-    private static readonly Regex PatronImporte = new Regex(@"^[0-9]{1,12}([.,][0-9]{1,2})?$");
-
-    private readonly GestionPrestamos gestion;
-
-    public MenuPrestamos(GestionPrestamos gestion)
-    {
-        this.gestion = gestion;
-    }
-
-    /// <summary>
-    /// Arranca la parte de préstamos: recupera los préstamos de prestamos.xml,
-    /// muestra el menú y los vuelve a guardar al salir.
-    /// Es lo único que tiene que llamar el Main.
-    /// </summary>
-    public static void Ejecuta()
-    {
-        var gestion = new GestionPrestamos();
-
-        if (File.Exists(ArchivoPrestamos))
-        {
-            try
-            {
-                gestion.Recupera(ArchivoPrestamos);
-            }
-            catch (Exception ex)
-            {
-                // No seguimos, para no sobrescribir el archivo al salir.
-                Console.WriteLine($"No se ha podido leer {ArchivoPrestamos}: {ex.Message}");
-                Console.WriteLine("Revisa el archivo (o bórralo) y vuelve a arrancar el programa.");
-                return;
-            }
-        }
-
-        Console.WriteLine($"Préstamos cargados: {gestion.Todos.Count}");
-
-        new MenuPrestamos(gestion).MuestraMenu();
-
-        gestion.Guarda(ArchivoPrestamos);
-        Console.WriteLine($"Préstamos guardados en {Path.GetFullPath(ArchivoPrestamos)}");
-    }
-
-    /// <summary>Muestra el menú hasta que se elige salir.</summary>
-    public void MuestraMenu()
-    {
-        try
-        {
-            int opcion;
-
-            do
-            {
-                MuestraOpciones();
-                opcion = LeeEntero("Opción: ");
-
-                try
-                {
-                    EjecutaOpcion(opcion);
-                }
-                catch (ArgumentException ex)
-                {
-                    Console.WriteLine("No se ha podido hacer: " + ex.Message);
-                }
-            }
-            while (opcion != 0);
-        }
-        catch (EndOfStreamException)
-        {
-            // Se acabó la entrada (Ctrl+D / Ctrl+Z): se sale igual que con la opción 0.
-        }
-    }
-
-    private static void MuestraOpciones()
-    {
-        Console.WriteLine();
-        Console.WriteLine("=== GESTIÓN DE PRÉSTAMOS ===");
-        Console.WriteLine("1. Alta de préstamo");
-        Console.WriteLine("2. Baja de préstamo");
-        Console.WriteLine("3. Modificar préstamo");
-        Console.WriteLine("4. Consultar préstamo por id");
-        Console.WriteLine("5. Consultar préstamos de una cuenta");
-        Console.WriteLine("6. Listar todos los préstamos");
-        Console.WriteLine("0. Salir");
-    }
-
-    private void EjecutaOpcion(int opcion)
-    {
-        switch (opcion)
-        {
-            case 1: Alta(); break;
-            case 2: Baja(); break;
-            case 3: Modificacion(); break;
-            case 4: ConsultaPorId(); break;
-            case 5: ConsultaPorCuenta(); break;
-            case 6: MuestraLista(gestion.Todos); break;
-            case 0: break;
-            default: Console.WriteLine("Opción no válida."); break;
-        }
-    }
-
-    // ---------- Operaciones ----------
-
-    private void Alta()
-    {
-        Console.WriteLine("-- Alta de préstamo --");
-
-        TipoPrestamo tipo = LeeTipo();
-        string ccc = LeeCcc("CCC de la cuenta (20 dígitos): ");
-        decimal importe = LeeImporte("Importe pedido (EUR): ");
-        int maxCuotas = Prestamo.MaxCuotasDe(tipo);
-        int numCuotas = LeeEnteroEntre($"Número de cuotas ({Prestamo.MinCuotas}-{maxCuotas}): ",
-                                       Prestamo.MinCuotas, maxCuotas);
-        DateTime fecha = LeeFecha("Fecha (dd/mm/aaaa, Enter = hoy): ", DateTime.Today);
-
-        Prestamo prestamo = gestion.Alta(tipo, ccc, importe, numCuotas, fecha);
-
-        Console.WriteLine("Préstamo dado de alta:");
-        Console.WriteLine(prestamo);
-    }
-
-    private void Baja()
-    {
-        Console.WriteLine("-- Baja de préstamo --");
-
-        Prestamo? prestamo = PidePrestamo();
-        if (prestamo == null)
-        {
-            return;
-        }
-
-        Console.WriteLine(prestamo);
-        if (LeeSiNo("¿Seguro que quieres darlo de baja? (s/n): "))
-        {
-            gestion.Baja(prestamo.Id);
-            Console.WriteLine("Préstamo dado de baja.");
-        }
-    }
-
-    private void Modificacion()
-    {
-        Console.WriteLine("-- Modificar préstamo --");
-
-        Prestamo? prestamo = PidePrestamo();
-        if (prestamo == null)
-        {
-            return;
-        }
-
-        Console.WriteLine(prestamo);
-        Console.WriteLine("Pulsa Enter para dejar un dato como está (el tipo no se puede cambiar).");
-
-        string ccc = LeeCcc($"CCC [{prestamo.Ccc}]: ", prestamo.Ccc);
-        decimal importe = LeeImporte($"Importe pedido [{Prestamo.Euros(prestamo.ImportePedido)}]: ",
-                                     prestamo.ImportePedido);
-        int numCuotas = LeeEnteroEntre(
-            $"Número de cuotas ({Prestamo.MinCuotas}-{prestamo.MaxCuotas}) [{prestamo.NumCuotas}]: ",
-            Prestamo.MinCuotas, prestamo.MaxCuotas, prestamo.NumCuotas);
-        DateTime fecha = LeeFecha(
-            $"Fecha [{prestamo.Fecha.ToString(Prestamo.FormatoFecha, CultureInfo.InvariantCulture)}]: ",
-            prestamo.Fecha);
-
-        gestion.Modifica(prestamo.Id, ccc, importe, numCuotas, fecha);
-
-        Console.WriteLine("Préstamo modificado:");
-        Console.WriteLine(prestamo);
-    }
-
-    private void ConsultaPorId()
-    {
-        Prestamo? prestamo = PidePrestamo();
-        if (prestamo != null)
-        {
-            Console.WriteLine(prestamo);
-        }
-    }
-
-    private void ConsultaPorCuenta()
-    {
-        string ccc = LeeCcc("CCC de la cuenta: ");
-        MuestraLista(gestion.BuscaPorCuenta(ccc));
-    }
-
-    private static void MuestraLista(IReadOnlyCollection<Prestamo> prestamos)
-    {
-        if (prestamos.Count == 0)
-        {
-            Console.WriteLine("No hay préstamos.");
-            return;
-        }
-
-        foreach (Prestamo prestamo in prestamos)
-        {
-            Console.WriteLine(prestamo);
-        }
-
-        Console.WriteLine($"Total: {prestamos.Count} préstamo(s).");
-    }
-
-    /// <summary>Pide un id y devuelve el préstamo, o null (avisando) si no existe.</summary>
-    private Prestamo? PidePrestamo()
-    {
-        int id = LeeEntero("Id del préstamo: ");
-        Prestamo? prestamo = gestion.BuscaPorId(id);
-
-        if (prestamo == null)
-        {
-            Console.WriteLine($"No existe ningún préstamo con id {id}.");
-        }
-
-        return prestamo;
-    }
-
-    // ---------- Lectura de datos por teclado ----------
-
-    private static string LeeTexto(string mensaje)
-    {
-        Console.Write(mensaje);
-        string? linea = Console.ReadLine();
-
-        if (linea == null)
-        {
-            throw new EndOfStreamException();
-        }
-
-        return linea.Trim();
-    }
-
-    private static int LeeEntero(string mensaje)
-    {
-        while (true)
-        {
-            if (int.TryParse(LeeTexto(mensaje), out int valor))
-            {
-                return valor;
-            }
-
-            Console.WriteLine("  Escribe un número.");
-        }
-    }
-
-    /// <summary>Lee un entero entre min y max. Si hay valor por defecto, Enter lo deja como está.</summary>
-    private static int LeeEnteroEntre(string mensaje, int min, int max, int? porDefecto = null)
-    {
-        while (true)
-        {
-            string texto = LeeTexto(mensaje);
-
-            if (texto == "" && porDefecto.HasValue)
-            {
-                return porDefecto.Value;
-            }
-
-            if (int.TryParse(texto, out int valor) && valor >= min && valor <= max)
-            {
-                return valor;
-            }
-
-            Console.WriteLine($"  Escribe un número entre {min} y {max}.");
-        }
-    }
-
-    private static decimal LeeImporte(string mensaje, decimal? porDefecto = null)
-    {
-        while (true)
-        {
-            string texto = LeeTexto(mensaje);
-
-            if (texto == "" && porDefecto.HasValue)
-            {
-                return porDefecto.Value;
-            }
-
-            if (PatronImporte.IsMatch(texto))
-            {
-                decimal importe = decimal.Parse(texto.Replace(',', '.'), CultureInfo.InvariantCulture);
-                if (importe > 0)
-                {
-                    return importe;
-                }
-            }
-
-            Console.WriteLine("  Importe no válido. Escribe solo cifras, por ejemplo 10000 o 10000,50.");
-        }
-    }
-
-    private static string LeeCcc(string mensaje, string? porDefecto = null)
-    {
-        while (true)
-        {
-            // Se puede escribir con espacios o guiones: 1234 5678 90 1234567890
-            string texto = LeeTexto(mensaje).Replace(" ", "").Replace("-", "");
-
-            if (texto == "" && porDefecto != null)
-            {
-                return porDefecto;
-            }
-
-            if (Prestamo.EsCccValido(texto))
-            {
-                return texto;
-            }
-
-            Console.WriteLine($"  El CCC tiene que tener {Prestamo.LongitudCcc} dígitos.");
-        }
-    }
-
-    private static DateTime LeeFecha(string mensaje, DateTime porDefecto)
-    {
-        while (true)
-        {
-            string texto = LeeTexto(mensaje);
-
-            if (texto == "")
-            {
-                return porDefecto;
-            }
-
-            if (DateTime.TryParseExact(texto, "d/M/yyyy", CultureInfo.InvariantCulture,
-                                       DateTimeStyles.None, out DateTime fecha))
-            {
-                return fecha;
-            }
-
-            Console.WriteLine("  Fecha no válida. Usa el formato dd/mm/aaaa.");
-        }
-    }
-
-    private static TipoPrestamo LeeTipo()
-    {
-        int opcion = LeeEnteroEntre("Tipo (1 = consumo, 2 = vivienda): ", 1, 2);
-        return opcion == 1 ? TipoPrestamo.Consumo : TipoPrestamo.Vivienda;
-    }
-
-    private static bool LeeSiNo(string mensaje)
-    {
-        while (true)
-        {
-            string texto = LeeTexto(mensaje).ToLowerInvariant();
-
-            if (texto == "s" || texto == "si" || texto == "sí")
-            {
-                return true;
-            }
-
-            if (texto == "n" || texto == "no")
-            {
-                return false;
-            }
-
-            Console.WriteLine("  Responde s o n.");
-        }
-    }
-}
-
-// ===================================================================
-// 4. SOLO PARA PROBAR ESTA PARTE POR SEPARADO
-//    Main.cs está vacío, así que este Main hace que la parte de
-//    préstamos arranque sola. Al unir el proyecto, borrad esta clase
-//    y llamad desde el Main común a: MenuPrestamos.Ejecuta();
-// ===================================================================
-
-public static class PruebaPrestamos
-{
-    
 }
