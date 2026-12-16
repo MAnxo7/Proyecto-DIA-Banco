@@ -213,7 +213,7 @@ public class Banco
     private void Revertir(string origen, string destino, decimal importe)
     {
         if (existeCuenta(destino))
-            gestionCuentas.Retirar(destino, importe);   // falla si no queda saldo
+            gestionCuentas.RetirarPorAnulacion(destino, importe);   // falla si no queda saldo
         if (existeCuenta(origen))
             gestionCuentas.Depositar(origen, importe);
     }
@@ -244,7 +244,7 @@ public class Banco
         gestionPrestamos.Modifica(id, p.Ccc, importe, cuotas, fecha);   // aquí se validan el importe y las cuotas
 
         if (diferencia < 0)
-            gestionCuentas.Retirar(p.Ccc, -diferencia);
+            gestionCuentas.RetirarPorAnulacion(p.Ccc, -diferencia);
         else if (diferencia > 0)
             gestionCuentas.Depositar(p.Ccc, diferencia);
 
@@ -257,7 +257,7 @@ public class Banco
             ?? throw new ArgumentException($"No existe ningún préstamo con id {id}");
 
         if (existeCuenta(p.Ccc))
-            gestionCuentas.Retirar(p.Ccc, p.ImportePedido);   // falla si no hay saldo
+            gestionCuentas.RetirarPorAnulacion(p.Ccc, p.ImportePedido);   // falla si no hay saldo
 
         gestionPrestamos.Baja(id);
     }
